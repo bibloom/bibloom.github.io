@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FinalCta, Portrait, ProjectCard } from "../components/Blocks";
+import { Feature, FinalCta, Portrait } from "../components/Blocks";
 import { AuditArt, Bloom, FiveStars, Plant, ShareArt, Sprig } from "../components/Shapes";
 import { DevicePair } from "../components/Work";
 import { processSteps, reasons } from "../data/content";
@@ -20,6 +20,9 @@ const serviceGroups = [
   ["Grow", "Search, social media, email and creative work."],
 ];
 
+/** The hero already shows the first store, so it moves to third here. */
+const shown = [projects[1], projects[2], projects[0], ...projects.slice(3)];
+
 export default function Home() {
   return (
     <>
@@ -27,30 +30,29 @@ export default function Home() {
         <div className="wrap relative grid items-center gap-x-14 gap-y-24 pt-12 pb-24 lg:min-h-[min(44rem,calc(100svh-4.75rem))] lg:grid-cols-[1fr_1.12fr] lg:py-16">
           <div>
             <h1 className="h1 hero-title">Your Store Should Be Selling. <span className="block whitespace-nowrap">Let's Make It <span className="text-orange">Blo<span className="relative">o<Sprig className="absolute bottom-[78%] left-[24%] w-[.92em]" /></span>m</span>.</span></h1>
-            <p className="lead mt-6 max-w-[28rem] text-soft">I'm Abibat. I design, fix and market Shopify stores that shoppers trust.</p>
+            <p className="lead mt-6 max-w-[28rem] text-soft">The Shopify portfolio of Abibat Jimoh. Real stores and social media, designed to earn shoppers' trust.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <Link to="/contact" className="btn btn-orange">Get My Store Blooming</Link>
-              <Link to="/services" className="link">See What I Do</Link>
+              <Link to="/portfolio" className="btn btn-orange">See My Work</Link>
+              <Link to="/contact" className="link">Get My Store Blooming</Link>
             </div>
           </div>
           <div className="relative">
             <Bloom className="absolute top-1/2 left-1/2 w-[108%] max-w-none -translate-1/2 lg:left-[63%] lg:w-[124%]" />
-            <DevicePair desktop="belle-home" phone="belle-mobile" name="Belle Distinguée" className="relative" />
+            <DevicePair desktop="belle-home" phone="belle-mobile" name="Belle Distinguée" eager className="relative" />
           </div>
         </div>
       </section>
 
-      <section aria-label="Track record" className="wrap pt-16 lg:pt-24">
+      {/* The work comes first: this is a portfolio */}
+      <section id="work" className="wrap pt-16 lg:pt-24">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3"><h2 className="h1">Selected work</h2><Link to="/portfolio" className="link">View the full portfolio</Link></div>
+        <div className="mt-12 grid gap-8 lg:gap-10">{shown.map((p, i) => <Feature key={p.slug} p={p} i={i} />)}</div>
+      </section>
+
+      <section aria-label="Track record" className="wrap pt-20 pb-20 lg:pt-28 lg:pb-28">
         <ul className="grid gap-x-16 gap-y-8 md:grid-cols-3">
           {facts.map(([n, t]) => <li key={t}><strong className="block font-display text-[3.25rem] leading-none font-bold text-brown">{n}</strong><span className="mt-2 block max-w-[30ch] leading-snug text-balance text-soft">{t}</span></li>)}
         </ul>
-      </section>
-
-      <section className="band">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3"><h2 className="h2">Recent work</h2><Link to="/portfolio" className="link">View the portfolio</Link></div>
-          <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">{projects.slice(1, 3).map((p) => <ProjectCard key={p.slug} p={p} brief />)}</div>
-        </div>
       </section>
 
       <section className="band bg-paper">
