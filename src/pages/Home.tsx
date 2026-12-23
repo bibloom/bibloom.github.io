@@ -3,7 +3,7 @@ import { Feature, FinalCta, Portrait } from "../components/Blocks";
 import { AuditArt, Bloom, FiveStars, Plant, ShareArt, Sprig } from "../components/Shapes";
 import { DevicePair } from "../components/Work";
 import { processSteps, reasons } from "../data/content";
-import { projects } from "../data/portfolio";
+import { projectBySlug } from "../data/portfolio";
 import { completedJobs, reviews } from "../data/reviews";
 import { AUDIT, COMMISSION, offers } from "../data/services";
 import { site, whatsappLink } from "../data/site";
@@ -20,8 +20,8 @@ const serviceGroups = [
   ["Grow", "Search, social media, email and creative work."],
 ];
 
-/** The hero already shows the first store, so it moves to third here. */
-const shown = [projects[1], projects[2], projects[0], ...projects.slice(3)];
+/** Four projects for the homepage. The hero already shows Belle Distinguée. */
+const shown = ["preserve-beauty", "bookishly", "studio-raton", "social-media-client-accounts"].map((s) => projectBySlug(s)!);
 
 export default function Home() {
   return (
@@ -30,7 +30,7 @@ export default function Home() {
         <div className="wrap relative grid items-center gap-x-14 gap-y-24 pt-12 pb-24 lg:min-h-[min(44rem,calc(100svh-4.75rem))] lg:grid-cols-[1fr_1.12fr] lg:py-16">
           <div>
             <h1 className="h1 hero-title">Your Store Should Be Selling. <span className="block whitespace-nowrap">Let's Make It <span className="text-orange">Blo<span className="relative">o<Sprig className="absolute bottom-[78%] left-[24%] w-[.92em]" /></span>m</span>.</span></h1>
-            <p className="lead mt-6 max-w-[28rem] text-soft">The Shopify portfolio of Abibat Jimoh. Real stores and social media, designed to earn shoppers' trust.</p>
+            <p className="lead mt-6 max-w-[28rem] text-soft">I design and build Shopify stores that are beautiful to look at and easy to buy from.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link to="/portfolio" className="btn btn-orange">See My Work</Link>
               <Link to="/contact" className="link">Get My Store Blooming</Link>
