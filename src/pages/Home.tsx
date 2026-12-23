@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FinalCta, Portrait, ProjectCard } from "../components/Blocks";
-import { AuditArt, Bloom, Plant, ShareArt, Sprig } from "../components/Shapes";
+import { AuditArt, Bloom, FivePetals, Plant, ShareArt, Sprig } from "../components/Shapes";
 import { DevicePair } from "../components/Work";
 import { processSteps, reasons } from "../data/content";
 import { projects } from "../data/portfolio";
@@ -101,17 +101,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3"><h2 className="h2">What clients say</h2><a href={site.upwork} target="_blank" rel="noopener noreferrer" className="link">Check them on Upwork</a></div>
-          <ul className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
-            {reviews.map((r) => (
-              <li key={r.quote}><figure className="flex h-full flex-col">
-                <blockquote className="font-display text-[1.4rem] leading-[1.32] font-medium text-brown">“{r.quote}”</blockquote>
-                <figcaption className="mt-4 text-soft">{r.score && <>{r.score.toFixed(1)} out of 5, </>}{r.who}{r.job && <><br />{r.job}, {r.date}</>}</figcaption>
-              </figure></li>
-            ))}
-          </ul>
+      {/* Reviews grow as leaves on one stem, which rises out of the section below */}
+      <section id="reviews" className="overflow-hidden bg-white">
+        <div className="wrap relative pt-20 pb-24 lg:pt-32 lg:pb-36">
+          <div aria-hidden="true" className="vine absolute top-[7.5rem] bottom-0 left-[clamp(1.6rem,6vw,3.4rem)] w-[7px] -translate-x-1/2 bg-brown max-lg:top-[21rem] lg:top-[13rem] lg:left-1/2" />
+          <Bloom still className="absolute top-[13.5rem] left-[clamp(1.6rem,6vw,3.4rem)] hidden w-60 -translate-x-1/2 lg:top-[5.5rem] lg:left-1/2 lg:block" />
+          <Sprig className="absolute top-[19.65rem] left-[clamp(1.6rem,6vw,3.4rem)] w-10 -translate-x-[34%] lg:hidden" />
+          <div className="grid gap-y-10 lg:grid-cols-2 lg:gap-x-28 lg:gap-y-0">
+            <div className="lg:pt-4"><h2 className="h1 max-w-[9ch]">What clients say</h2><a href={site.upwork} target="_blank" rel="noopener noreferrer" className="link mt-6">Check them on Upwork</a></div>
+            {reviews.map((r, i) => {
+              const right = i % 2 === 0;
+              return (
+                <figure key={r.quote} className={`review relative ml-10 flex flex-col justify-between gap-8 px-8 py-10 sm:ml-16 sm:px-12 sm:py-12 lg:ml-0 lg:min-h-[19rem] ${["bg-amber text-ink lg:mt-44", "bg-brown text-white lg:-mt-16 lg:self-start", "bg-orange text-ink lg:mt-20"][i % 3]} ${right ? "leaf-r" : "leaf-r lg:leaf-l"}`}>
+                  <svg viewBox="0 0 60 60" aria-hidden="true" className={`absolute bottom-0 left-0 w-[clamp(2.3rem,9vw,3.5rem)] -translate-x-[97%] translate-y-[58%] ${right ? "" : "lg:right-0 lg:left-auto lg:translate-x-[97%] lg:-scale-x-100"}`}><path d="M2 58C10 34 30 26 59 25" fill="none" stroke="var(--color-brown)" strokeWidth="7" /></svg>
+                  <blockquote className="font-display text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.24] font-semibold text-balance">“{r.quote}”</blockquote>
+                  <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    {r.score && <><FivePetals className="h-7" color={i % 3 === 1 ? "var(--color-amber)" : "var(--color-brown)"} /><span className="font-semibold">{r.score.toFixed(1)}<span className="sr-only"> out of 5</span></span></>}
+                    <span className={i % 3 === 1 ? "text-blush" : ""}>{r.job ? `${r.job}, ${r.date}` : r.who}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
         </div>
       </section>
 
