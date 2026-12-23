@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 import type { Project } from "../data/portfolio";
 import { whatsappLink } from "../data/site";
 import { WhatsApp } from "./Icon";
-import { MockByKey } from "./mocks/registry";
 import { Leaves, Swoop } from "./Shapes";
+import { Shot, SocialWall } from "./Work";
 
 export function Faq({ items, dark }: { items: { q: string; a: string }[]; dark?: boolean }) {
   return (
@@ -40,27 +40,16 @@ export function FinalCta({ title = "Ready to Build a Better E-commerce Business?
   );
 }
 
-export const DemoTag = ({ className = "" }: { className?: string }) => <span className={`inline-block rounded bg-amber px-2.5 py-1 text-[.9rem] leading-tight font-semibold text-ink ${className}`}>Demonstration project</span>;
-
-/** Project cover: a live demonstration mockup, or your own image once `cover` is set. */
-export function Cover({ p, ratio = "aspect-[4/3]" }: { p: Project; ratio?: string }) {
-  const panel = p.mock && /editor|beforeafter/.test(p.mock.cover);
-  return (
-    <div className={`${ratio} overflow-hidden bg-paper`}>
-      {p.cover ? <img src={p.cover.src} alt={p.cover.alt} loading="lazy" className="h-full w-full object-cover" /> : p.mock && <div className={`${panel ? "pointer-events-none" : ""}`} inert={panel || undefined}><MockByKey k={p.mock.cover} /></div>}
-    </div>
-  );
-}
-export function ProjectCard({ p, ratio, leaf = "leaf", heading: H = "h3" }: { p: Project; ratio?: string; leaf?: string; heading?: "h2" | "h3" }) {
+export function ProjectCard({ p, leaf = "leaf", heading: H = "h3" }: { p: Project; leaf?: string; heading?: "h2" | "h3" }) {
   return (
     <article className="group relative">
-      <div className={`${leaf} ring-1 ring-line transition-shadow duration-300 group-hover:shadow-[0_24px_40px_-22px_rgb(42_14_5/.55)]`} style={{ ["--leaf" as string]: "3rem" }}><Cover p={p} ratio={ratio} /></div>
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 pt-5">
-        <H className="h3"><Link to={`/portfolio/${p.slug}`} className="decoration-orange decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">{p.title}</Link></H>
-        {p.demo && <DemoTag />}
+      <div className={`${leaf} aspect-[16/10] bg-amber ring-1 ring-line transition-shadow duration-300 group-hover:shadow-[0_24px_40px_-22px_rgb(42_14_5/.55)]`} style={{ ["--leaf" as string]: "3rem" }}>
+        {p.cover ? <Shot n={p.cover} alt={`${p.title} homepage`} className="h-full w-full object-cover object-top" /> : <SocialWall count={3} className="px-[8%] pt-[6%]" />}
       </div>
-      <p className="mt-1 text-soft">{p.industry}, {p.projectType.toLowerCase().replace("seo", "SEO")}</p>
+      <H className="h3 mt-5"><Link to={`/portfolio/${p.slug}`} className="decoration-orange decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">{p.title}</Link></H>
+      <p className="mt-1 text-soft">{p.industry}, {p.projectType.replace(/^(Online|Social)/, (w) => w.toLowerCase())}</p>
       <p className="mt-2 max-w-[52ch]">{p.summary}</p>
+      {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="link relative z-[1]">Visit {p.url.replace("https://", "")}</a>}
     </article>
   );
 }
