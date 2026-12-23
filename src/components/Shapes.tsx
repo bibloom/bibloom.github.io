@@ -69,3 +69,10 @@ export const ShareArt = ({ className = "" }: { className?: string }) => (
     </g>
   </svg>
 );
+
+/** A rating out of five, drawn as petals. The number beside it carries the meaning. */
+export const FivePetals = ({ className = "", color = "currentColor" }: { className?: string; color?: string }) => (
+  <svg viewBox="0 0 132 30" aria-hidden="true" className={className}>
+    {[0, 1, 2, 3, 4].map((i) => <path key={i} transform={`translate(${10 + i * 26} 29) rotate(18) scale(.056)`} d={PETAL} fill={color} />)}
+  </svg>
+);
