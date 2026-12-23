@@ -1,3 +1,4 @@
+import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import founder from "../assets/founder.webp";
 import { Faq, FinalCta, Intro, ProjectCard } from "../components/Blocks";
@@ -8,6 +9,7 @@ import { Monitor, Phone, PhoneHome, Phones, StoreHome } from "../components/mock
 import { Leaf, Leaves, Swoop } from "../components/Shapes";
 import { faqs, industries, processSteps, reasons, values } from "../data/content";
 import { projects } from "../data/portfolio";
+import { completedJobs, reviews } from "../data/reviews";
 import { offers } from "../data/services";
 import { site } from "../data/site";
 
@@ -24,21 +26,58 @@ function Row({ k }: { k: string }) {
   );
 }
 
+/** Counted from real records: Upwork job history, the service list and the process. */
+const facts: [number, string][] = [
+  [completedJobs, "jobs completed by our founder on Upwork"],
+  [Object.keys(offers).length, "services, from store design to email marketing"],
+  [processSteps.length, "clear stages, with scope and price agreed before work starts"],
+];
+function Trust() {
+  return (
+    <section aria-label="Track record and client reviews" className="border-b border-line">
+      <div className="wrap">
+        <ul className="grid gap-x-12 gap-y-6 py-9 md:grid-cols-3">
+          {facts.map(([n, t]) => <li key={t} className="grid grid-cols-[4.6rem_1fr] items-center gap-4 md:grid-cols-[auto_1fr]"><strong className="font-display text-[clamp(2.6rem,4.4vw,3.5rem)] leading-none font-extrabold">{n}</strong><span className="max-w-[25ch] leading-snug">{t}</span></li>)}
+        </ul>
+        {reviews.length > 0 && (
+          <div className="border-t border-line pt-12 pb-16">
+            <h2 className="h2">What clients say</h2>
+            <p className="mt-3 text-soft">Excerpts from reviews of our founder's freelance work on Upwork.</p>
+            <ul className="mt-8 grid gap-6 lg:grid-cols-3">
+              {reviews.map((r, i) => (
+                <li key={r.quote} className={`${i % 2 ? "leaf-flip bg-[#ffe1c4]" : "leaf bg-paper"} p-8`} style={{ ["--leaf" as string]: "2.5rem" }}>
+                  <figure className="flex h-full flex-col">
+                    {r.score && <p className="flex items-center gap-1 font-semibold"><Star aria-hidden="true" size={20} className="fill-orange text-orange" /> {r.score.toFixed(1)}<span className="sr-only"> out of 5</span></p>}
+                    <blockquote className="mt-3 font-display text-[1.3rem] leading-snug font-semibold">“{r.quote}”</blockquote>
+                    <figcaption className="mt-auto pt-5 text-soft"><span className="font-semibold text-ink">{r.job}</span><br />{r.link ? <a href={r.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{r.who}</a> : r.who}, {r.date}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const o = offers;
   return (
     <>
       {/* Hero */}
       <section className="on-dark relative isolate overflow-hidden bg-brown text-white">
-        <Swoop className="-z-10 right-0 bottom-0 h-[46%] w-[135%] max-w-none lg:h-[92%] lg:w-[57%]" />
-        <div className="wrap grid items-center gap-x-8 gap-y-12 pt-14 pb-14 lg:min-h-[min(46rem,calc(100svh-4.75rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.22fr)] lg:py-12">
+        <Swoop className="-z-10 right-0 bottom-0 h-[39%] w-[135%] sm:h-[46%] max-w-none lg:h-[92%] lg:w-[57%]" />
+        <div className="wrap grid items-center gap-x-8 gap-y-12 pt-8 pb-14 lg:min-h-[min(46rem,calc(100svh-4.75rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:py-12">
           <div className="relative">
-            <h1 className="h1">Your <span className="whitespace-nowrap">E-commerce</span> Vision. Built to Perform.</h1>
-            <p className="lead mt-6 max-w-[31rem] text-blush">From launching your first Shopify store to redesigning, optimising and managing an existing <span className="whitespace-nowrap">e-commerce</span> business, Bibloom provides the creative, technical and marketing solutions that help online businesses move forward.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/contact" className="btn btn-orange">Start Your Project</Link>
-              <Link to="/services" className="btn btn-line">Explore Our Services</Link>
+            <p className="font-display text-[1.06rem] font-semibold text-blush lg:text-xl">Shopify Design, Support &amp; Marketing</p>
+            <h1 className="hero-title mt-3 font-display font-extrabold lg:mt-4">Your Store Should Be Selling. <span className="block whitespace-nowrap">Let's Make It <span className="text-amber">Bloom</span>.</span></h1>
+            <p className="lead mt-4 max-w-[34rem] text-blush lg:mt-6">We design, fix and market Shopify stores. Get a store shoppers trust and find easy to buy from, plus the social media and email marketing to keep them coming back.</p>
+            <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
+              <Link to="/contact" className="btn btn-orange">Get My Store Blooming</Link>
+              <Link to="/services" className="btn btn-line">See What We Do</Link>
             </div>
+            <p className="mt-5 max-w-[30rem]">New store, redesign or urgent fix? Tell us what you need and we'll recommend the next step.</p>
           </div>
           <div className="relative mx-auto w-full max-w-[44rem] pr-[7%] lg:mr-[-3%] lg:max-w-none">
             <Leaves className="absolute -top-[17%] left-[52%] w-[27%]" />
@@ -48,6 +87,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Trust />
 
       {/* Positioning */}
       <section className="band">
