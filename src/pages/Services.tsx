@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { Intro } from "../components/Blocks";
 import { Icon } from "../components/Icon";
-import { Monitor, StoreHome } from "../components/mocks/Storefront";
 import { Swoop } from "../components/Shapes";
+import { StorePair } from "../components/Work";
 import { serviceByPath } from "../data/services";
 
 const groups: { title: string; text: string; items: [string, string][] }[] = [
@@ -32,7 +32,7 @@ export default function Services() {
         <Swoop className="-z-10 right-0 bottom-0 h-[45%] w-full lg:h-[88%] lg:w-[58%]" a="var(--color-brown)" />
         <div className="wrap grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-20">
           <div><h1 className="h1">Shopify and e-commerce services</h1><p className="lead mt-6 max-w-[36rem]">A storefront is only one part of an online business. Here is the full range of what we do, from the first theme install to next month's newsletter.</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/contact" className="btn btn-brown">Start a Project</Link><Link to="/services#problems" className="btn btn-line">Start from the problem</Link></div></div>
-          <Monitor className="mx-auto w-full max-w-2xl"><StoreHome brand="home" eager /></Monitor>
+          <div className="mx-auto w-full max-w-2xl"><StorePair id="tmy" name="Beauty By Tmy" eager /></div>
         </div>
       </section>
       {groups.map((g, i) => (

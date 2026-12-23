@@ -1,9 +1,9 @@
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Faq, FinalCta, ProjectCard } from "../components/Blocks";
-import { BannersMock, BeforeAfter, CalendarMock, CatalogueMock, EditorMock, EmailMock, FlowMock, SearchMock, SocialMock, SpeedMock } from "../components/mocks/Panels";
-import { Monitor, Phone, PhoneProduct, StoreCollection, StoreHome, StoreProduct } from "../components/mocks/Storefront";
+import { CalendarMock, CatalogueMock, EditorMock, EmailMock, FlowMock, SearchMock, SpeedMock } from "../components/mocks/Panels";
 import { Leaf, Swoop } from "../components/Shapes";
+import { Shot, SocialWall, StorePair } from "../components/Work";
 import { projectBySlug } from "../data/portfolio";
 import { enquiryServiceFor, serviceByPath, type Block, type Service } from "../data/services";
 import type { ReactNode } from "react";
@@ -15,21 +15,22 @@ const tones = {
   light: { bg: "bg-paper", sub: "text-soft", a: "var(--color-orange)", b: "var(--color-amber)", main: "btn-orange" },
 };
 const Framed = ({ children }: { children: ReactNode }) => <div className="leaf shadow-[0_30px_60px_-25px_rgb(27_10_4/.6)]" style={{ ["--leaf" as string]: "3rem" }}>{children}</div>;
-const Pair = ({ d, p }: { d: ReactNode; p: string }) => <div className="relative pr-[7%]"><Monitor>{d}</Monitor><Phone className="absolute right-0 bottom-[4%] w-[25%]"><PhoneProduct brand={p} /></Phone></div>;
 
-/** The hero shows the service; the closing visual shows a different view of it. */
+const Page = ({ n, alt }: { n: string; alt: string }) => <Shot n={n} alt={alt} />;
+
+/** The hero shows the service; the second picture shows a related page from a live store. */
 const visuals: Record<Service["visual"], [ReactNode, ReactNode, string]> = {
-  storefront: [<Pair d={<StoreHome brand="fashion" eager />} p="fashion" />, <StoreProduct brand="fashion" />, "A demonstration product page for the same fictional brand."],
-  redesign: [<Framed><BeforeAfter /></Framed>, <StoreProduct brand="beauty" />, "A product page from the demonstration redesign."],
+  storefront: [<StorePair id="preserve" name="Preserve Beauty" eager />, <Page n="preserve-product" alt="Preserve Beauty product page" />, "A product page from Preserve Beauty."],
+  redesign: [<StorePair id="belle" name="Belle Distinguée" eager />, <Page n="belle-product" alt="Belle Distinguée product page" />, "A product page from Belle Distinguée."],
   editor: [<Framed><EditorMock /></Framed>, null, ""],
-  speed: [<Framed><SpeedMock /></Framed>, <StoreProduct brand="audio" />, "A demonstration product page built with light, custom sections."],
-  catalogue: [<Framed><CatalogueMock /></Framed>, <StoreCollection />, "The tidied catalogue in a demonstration collection page."],
-  search: [<Framed><SearchMock /></Framed>, <StoreHome brand="wellness" />, "The demonstration store behind the search listing."],
-  flow: [<Framed><FlowMock /></Framed>, <EmailMock />, "Demonstration emails that a workflow like this could send."],
-  calendar: [<Framed><CalendarMock /></Framed>, <StoreHome brand="home" />, "The demonstration homepage kept current by the schedule above."],
-  banners: [<Framed><BannersMock /></Framed>, <StoreHome brand="jewellery" />, "Campaign visuals in place on a demonstration storefront."],
-  social: [<Framed><SocialMock /></Framed>, <StoreHome brand="beauty" />, "The demonstration store that the posts lead to."],
-  email: [<Framed><EmailMock /></Framed>, <FlowMock />, "A demonstration cart reminder workflow, from trigger to follow-up."],
+  speed: [<Framed><SpeedMock /></Framed>, null, ""],
+  catalogue: [<Framed><CatalogueMock /></Framed>, <Page n="tmy-collection" alt="Beauty By Tmy category page with colour filters" />, "Search, colour filters and sorting on Beauty By Tmy, a store built by our founder."],
+  search: [<Framed><SearchMock /></Framed>, null, ""],
+  flow: [<Framed><FlowMock /></Framed>, <EmailMock />, "Example emails that a workflow like this could send."],
+  calendar: [<Framed><CalendarMock /></Framed>, null, ""],
+  banners: [<Framed><Shot n="preserve-home" alt="Preserve Beauty homepage banner" eager /></Framed>, <Page n="tmy-home" alt="Beauty By Tmy homepage" />, "The opening banner on Beauty By Tmy, another store built by our founder."],
+  social: [<SocialWall count={3} />, null, ""],
+  email: [<Framed><EmailMock /></Framed>, <FlowMock />, "An example cart reminder workflow, from trigger to follow-up."],
 };
 
 function Included({ b, layout }: { b: Block; layout: Service["layout"] }) {
@@ -126,8 +127,8 @@ export default function ServicePage({ path }: { path: string }) {
 
       {s.note && <section className="bg-[#ffe1c4]"><div className="wrap grid gap-x-16 gap-y-4 py-14 lg:grid-cols-[.75fr_1.25fr]"><h2 className="font-display text-[1.85rem] leading-[1.08] font-bold">{s.note.title}</h2><p className="lead max-w-[60ch]">{s.note.text}</p></div></section>}
 
-      <section className="band"><div className="wrap"><h2 className="h2">{cases.length > 1 ? "See the thinking in practice" : "A worked example"}</h2>
-        <div className={`mt-11 grid gap-x-8 gap-y-12 ${cases.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}>{cases.map((p, i) => <ProjectCard key={p.slug} p={p} leaf={i % 2 ? "leaf-flip" : "leaf"} />)}</div></div></section>
+      {cases.length > 0 && <section className="band"><div className="wrap"><h2 className="h2">{s.path === "/social-media-marketing" ? "Accounts we have worked on" : "Work by our founder"}</h2>
+        <div className={`mt-11 grid gap-x-8 gap-y-12 ${cases.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}>{cases.map((p, i) => <ProjectCard key={p.slug} p={p} leaf={i % 2 ? "leaf-flip" : "leaf"} />)}</div></div></section>}
 
       <section className="band bg-paper"><div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[.7fr_1.3fr]">
         <div><h2 className="h2">Before you ask</h2><h3 className="mt-10 font-semibold">Often combined with</h3><ul>{s.related.map((r) => <li key={r}><Link to={r} className="link">{serviceByPath(r)!.name}</Link></li>)}</ul></div>

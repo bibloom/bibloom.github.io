@@ -2,16 +2,16 @@ import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import founder from "../assets/founder.webp";
 import { Faq, FinalCta, Intro, ProjectCard } from "../components/Blocks";
-import { Icon } from "../components/Icon";
+import { Icon, WhatsApp } from "../components/Icon";
 import { shop } from "../components/mocks/brands";
-import { EditorMock, EmailMock, SocialMock } from "../components/mocks/Panels";
-import { Monitor, Phone, PhoneHome, Phones, StoreHome } from "../components/mocks/Storefront";
+import { EditorMock, EmailMock } from "../components/mocks/Panels";
 import { Leaf, Leaves, Swoop } from "../components/Shapes";
-import { faqs, industries, processSteps, reasons, values } from "../data/content";
+import { SocialWall, StorePair, work } from "../components/Work";
+import { faqs, industries, processSteps, values, worries } from "../data/content";
 import { projects } from "../data/portfolio";
 import { completedJobs, reviews } from "../data/reviews";
 import { offers } from "../data/services";
-import { site } from "../data/site";
+import { site, whatsappLink } from "../data/site";
 
 const LearnMore = ({ to, name, className = "" }: { to: string; name: string; className?: string }) => (
   <Link to={to} className={`link ${className}`}>Learn More<span className="sr-only"> about {name}</span></Link>
@@ -42,7 +42,7 @@ function Trust() {
         {reviews.length > 0 && (
           <div className="border-t border-line pt-12 pb-16">
             <h2 className="h2">What clients say</h2>
-            <p className="mt-3 text-soft">Excerpts from reviews of our founder's freelance work on Upwork.</p>
+            <p className="mt-3 text-soft">Excerpts from reviews of our founder's freelance work. <a href={site.upwork} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Check them on Upwork</a>.</p>
             <ul className="mt-8 grid gap-6 lg:grid-cols-3">
               {reviews.map((r, i) => (
                 <li key={r.quote} className={`${i % 2 ? "leaf-flip bg-[#ffe1c4]" : "leaf bg-paper"} p-8`} style={{ ["--leaf" as string]: "2.5rem" }}>
@@ -79,11 +79,10 @@ export default function Home() {
             </div>
             <p className="mt-5 max-w-[30rem]">New store, redesign or urgent fix? Tell us what you need and we'll recommend the next step.</p>
           </div>
-          <div className="relative mx-auto w-full max-w-[44rem] pr-[7%] lg:mr-[-3%] lg:max-w-none">
-            <Leaves className="absolute -top-[17%] left-[52%] w-[27%]" />
-            <Monitor><StoreHome brand="fashion" eager /></Monitor>
-            <Phone className="drift absolute right-0 bottom-[3%] w-[24%]"><PhoneHome brand="fashion" eager /></Phone>
-            <p className="mt-4 text-[.95rem] text-white lg:absolute lg:-bottom-7 lg:mt-0 lg:text-ink"><span className="rounded bg-brown px-2 py-1 text-white">Demo store, fictional brand</span></p>
+          <div className="relative mx-auto w-full max-w-[44rem] lg:mr-[-3%] lg:max-w-none">
+            <Leaves className="absolute -top-[17%] left-[48%] w-[25%]" />
+            <div className="relative"><StorePair id="belle" name="Belle Distinguée" eager drift /></div>
+            <p className="mt-4 text-[.95rem]"><Link to="/portfolio/belle-distinguee" className="inline-block rounded bg-brown px-2.5 py-1.5 text-white underline decoration-amber decoration-2 underline-offset-4">Belle Distinguée, a store by our founder</Link></p>
           </div>
         </div>
       </section>
@@ -96,7 +95,7 @@ export default function Home() {
           <div className="lg:sticky lg:top-32 lg:self-start">
             <h2 className="h2">Build it well. Fix what breaks. Keep it growing.</h2>
             <p className="lead mt-5 max-w-[36rem]">Most store owners need more than a designer. They need someone who can shape the storefront, sort out the code and help bring customers back. Bibloom covers all of it, so you are not explaining your store to five different people.</p>
-            <div className="leaf mt-10 hidden aspect-[16/11] lg:block"><Phones brand="beauty" /></div>
+            <div className="leaf mt-10 hidden lg:block"><img src={work("preserve-home")} alt="Homepage of Preserve Beauty, a store built by our founder" loading="lazy" className="w-full" /></div>
           </div>
           <ul>
             {values.map((v) => (
@@ -123,7 +122,7 @@ export default function Home() {
           <ul className="mt-12 grid gap-x-12 md:grid-cols-2">{["development", "redesign", "customisation", "speed", "catalogue", "seo"].map((k) => <Row key={k} k={k} />)}</ul>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <article className="on-orange leaf-flip flex flex-col bg-orange"><div className="p-8 md:p-10"><Icon name={o.social.icon} className="h-10 w-10" /><h3 className="mt-4 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.05] font-bold">{o.social.title}</h3><p className="mt-3 max-w-[44ch]">{o.social.text}</p><LearnMore to={o.social.to} name={o.social.title} className="mt-2 decoration-ink!" /></div><div className="mt-auto max-h-[27rem] overflow-hidden px-8 md:px-10"><SocialMock /></div></article>
+            <article className="on-orange leaf-flip flex flex-col bg-orange"><div className="p-8 md:p-10"><Icon name={o.social.icon} className="h-10 w-10" /><h3 className="mt-4 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.05] font-bold">{o.social.title}</h3><p className="mt-3 max-w-[44ch]">{o.social.text}</p><LearnMore to={o.social.to} name={o.social.title} className="mt-2 decoration-ink!" /></div><div className="mt-auto max-h-[27rem] overflow-hidden px-8 md:px-10"><SocialWall count={3} /></div></article>
             <article className="on-orange leaf flex flex-col bg-amber"><div className="p-8 md:p-10"><Icon name={o.email.icon} className="h-10 w-10" /><h3 className="mt-4 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.05] font-bold">{o.email.title}</h3><p className="mt-3 max-w-[44ch]">{o.email.text}</p><LearnMore to={o.email.to} name={o.email.title} className="mt-2 decoration-ink!" /></div><div className="mt-auto max-h-[27rem] overflow-hidden"><EmailMock /></div></article>
           </div>
 
@@ -133,21 +132,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why */}
-      <section className="band">
-        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <div className="relative">
-              <div className="leaf bg-amber" style={{ ["--leaf" as string]: "8rem" }}><img src={founder} alt="The founder of Bibloom, smiling, in a brown suit and matching headwrap" width={900} height={1200} loading="lazy" className="aspect-[4/4.7] w-full object-cover object-top" /></div>
-              <p className="absolute -bottom-5 left-0 bg-white py-3 pr-6 font-display text-lg leading-tight font-bold">{site.founderName && <>{site.founderName}<br /></>}Founder of Bibloom</p>
+      {/* Why: each reason answers a worry store owners have before hiring */}
+      <section id="why" className="on-dark relative isolate overflow-hidden bg-brown text-white">
+        <Swoop className="-z-10 bottom-0 left-0 hidden h-[38%] w-[34%] -scale-x-100 lg:block" />
+        <div className="wrap band">
+          <div className="max-w-3xl"><h2 className="h2">Why store owners choose Bibloom</h2><p className="lead mt-5 text-blush">Handing over your store is a big decision. Here is how we take the risk out of it.</p></div>
+          <div className="mt-12 grid items-start gap-x-14 gap-y-14 lg:grid-cols-[.78fr_1.22fr]">
+            <figure className="mx-auto w-full max-w-md lg:max-w-none">
+              <div className="leaf bg-amber" style={{ ["--leaf" as string]: "7rem" }}><img src={founder} alt={`${site.founderName}, founder of Bibloom, smiling in a brown suit`} width={900} height={1200} loading="lazy" className="aspect-[4/4.5] w-full object-cover object-top" /></div>
+              <figcaption className="leaf-flip mt-5 bg-white p-6 text-ink" style={{ ["--leaf" as string]: "1.75rem" }}>
+                <blockquote className="font-display text-[1.25rem] leading-snug font-semibold">“I made the right choice for choosing to work with Abibat.”</blockquote>
+                <p className="mt-2 flex items-center gap-1.5 text-soft"><Star aria-hidden="true" size={18} className="fill-orange text-orange" /> 5.0 from an <a href={site.upwork} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Upwork client</a></p>
+                <p className="mt-4 border-t border-line pt-4 font-display text-lg leading-tight font-bold">{site.founderName}<span className="block font-sans text-[1rem] font-normal text-soft">Founder of Bibloom</span></p>
+              </figcaption>
+            </figure>
+            <div>
+              <ul>
+                {worries.map((w) => (
+                  <li key={w.worry} className="grid gap-x-8 gap-y-2 border-t border-white/25 py-6 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_1.35fr]">
+                    <p className="text-[1.08rem] text-blush">“{w.worry}”</p>
+                    <div><h3 className="h3 grid grid-cols-[1.4rem_1fr] gap-2.5"><Leaf className="mt-0.5 h-5 w-5 text-amber" />{w.title}</h3><p className="mt-1.5 sm:pl-[2.05rem]">{w.text}</p></div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-white/25 pt-8">
+                <Link to="/contact" className="btn btn-orange">Get My Store Blooming</Link>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-line bg-brown"><WhatsApp /> Ask on WhatsApp</a>
+              </div>
+              <p className="mt-4 max-w-[34rem]">Asking is free. Nothing starts until you have seen the scope and price and said yes.</p>
             </div>
-          </div>
-          <div>
-            <h2 className="h2">Why store owners choose Bibloom</h2>
-            <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
-              {reasons.map((r) => <li key={r.title}><Icon name={r.icon} className="h-9 w-9 text-orange" /><h3 className="h3 mt-3">{r.title}</h3><p className="mt-2 text-soft">{r.text}</p></li>)}
-            </ul>
-            <Link to="/about" className="link mt-10">Meet the founder</Link>
           </div>
         </div>
       </section>
@@ -156,13 +169,10 @@ export default function Home() {
       <section className="band bg-paper">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-8">
-            <Intro title="Storefront ideas, worked through properly">These are demonstration projects for fictional brands. They show how we think about different kinds of shop. No client results are claimed.</Intro>
+            <Intro title="Real stores. Open one and look around.">These are live stores and social accounts by our founder. See how they feel on your own phone.</Intro>
             <Link to="/portfolio" className="btn btn-brown">View the portfolio</Link>
           </div>
-          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
-            {projects.slice(0, 6).map((p, i) => <div key={p.slug} className={i % 2 ? "md:mt-20 md:-mb-20" : ""}><ProjectCard p={p} leaf={i % 2 ? "leaf-flip" : "leaf"} /></div>)}
-          </div>
-          <div className="hidden h-20 md:block" />
+          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">{projects.slice(0, 4).map((p, i) => <ProjectCard key={p.slug} p={p} leaf={i % 2 ? "leaf-flip" : "leaf"} />)}</div>
         </div>
       </section>
 
@@ -187,7 +197,7 @@ export default function Home() {
           <Intro title="Shops we can support">A ring, a sack of dog food and a sofa are bought in very different ways. The store should reflect that.</Intro>
           <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {industries.filter((x) => x.img).map((x) => (
-              <li key={x.name}><div className="leaf aspect-[4/5]" style={{ ["--leaf" as string]: "2.25rem" }}><img src={shop(x.img!)} alt="" loading="lazy" className="h-full w-full object-cover" /></div><h3 className="mt-3 font-display text-[1.12rem] leading-tight font-bold">{x.name}</h3><p className="mt-1 text-[.98rem] leading-snug text-soft">{x.note}</p></li>
+              <li key={x.name}><div className="leaf aspect-[4/5]" style={{ ["--leaf" as string]: "2.25rem" }}><img src={x.img!.startsWith("tile") ? work(x.img!) : shop(x.img!)} alt="" loading="lazy" className="h-full w-full object-cover" /></div><h3 className="mt-3 font-display text-[1.12rem] leading-tight font-bold">{x.name}</h3><p className="mt-1 text-[.98rem] leading-snug text-soft">{x.note}</p></li>
             ))}
           </ul>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
