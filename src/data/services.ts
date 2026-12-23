@@ -724,6 +724,9 @@ export const offers: Record<string, Offer> = {
 };
 
 /** Options for the enquiry form: every major category in the catalogue. */
+/** Offers from the announcement bar. The form asks for less when someone picks the audit. */
+export const AUDIT = "Free store audit";
+export const COMMISSION = "Commission-based project";
 export const enquiryServices = [
   "Shopify store development",
   "Store redesign",
@@ -740,6 +743,8 @@ export const enquiryServices = [
   "Social media marketing & management",
   "Email marketing",
   "Several services / not sure yet",
+  AUDIT,
+  COMMISSION,
 ];
 export const enquiryServiceFor: Record<string, string> = {
   "/store-development": enquiryServices[0],

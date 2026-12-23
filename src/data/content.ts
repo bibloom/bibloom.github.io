@@ -43,6 +43,8 @@ export const faqs = [
   { q: "Can you run email marketing for my store?", a: "Yes. We cover strategy, templates, copywriting, campaigns, segmentation, sending and reporting. Emails only go to people who have agreed to receive them." },
   { q: "Can you work with an existing store?", a: "Yes. Much of our service list is for stores that are already open. We begin by reviewing what you have, and we keep whatever is working." },
   { q: "How do I start a project?", a: "Send the enquiry form or message us on WhatsApp with your store link, if you have one, and what you need. We will reply with questions, then suggest a scope before any work begins." },
+  { q: "Is the store audit really free?", a: "Yes. Send us your store link. We look through the store and tell you what we would fix first. You do not have to hire us afterwards." },
+  { q: "Do you work on commission?", a: "Yes. Instead of a fixed price, we can agree a share of sales. The percentage, how sales are counted and how long it runs are all put in writing before work starts." },
 ];
 
 /** What happens after someone makes contact. Shown on the contact page and homepage. */
