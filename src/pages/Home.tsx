@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FinalCta, Portrait, ProjectCard } from "../components/Blocks";
-import { Bloom, Plant, Sprig } from "../components/Shapes";
+import { AuditArt, Bloom, Plant, ShareArt, Sprig } from "../components/Shapes";
 import { DevicePair } from "../components/Work";
 import { processSteps, reasons } from "../data/content";
 import { projects } from "../data/portfolio";
@@ -63,11 +63,25 @@ export default function Home() {
       </section>
 
       {/* Two easy ways to start */}
-      <section id="start" className="on-orange bg-amber text-ink">
-        <div className="wrap band grid gap-x-20 gap-y-16 lg:grid-cols-2">
-          <div className="flex flex-col items-start"><h2 className="h1">I'll find the leaks. Free.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">Send me your store link. I'll check it and tell you what to fix first.</p><Link to="/contact" state={{ service: AUDIT }} className="btn btn-brown mt-auto">Get My Free Audit</Link></div>
-          <div className="flex flex-col items-start"><h2 className="h1">You sell.<br />I earn.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">I work on commission too. Pay me an agreed share of sales instead of a fixed price, all in writing before I start.</p><Link to="/contact" state={{ service: COMMISSION }} className="btn btn-brown mt-auto">Ask About Commission</Link></div>
-        </div>
+      <section id="start" className="band">
+        <ul className="wrap grid gap-8 lg:grid-cols-2">
+          <li className="on-orange leaf group flex flex-col bg-amber" style={{ ["--leaf" as string]: "clamp(3.5rem,7vw,6.5rem)" }}>
+            <AuditArt className="mt-9 w-full px-[5%]" />
+            <div className="flex grow flex-col items-start bg-amber px-7 pt-9 pb-12 sm:px-12 sm:pb-14 lg:pl-16">
+              <h2 className="h1 text-[clamp(1.95rem,3.3vw,2.95rem)]! leading-[1.06]!">I'll find the leaks.<br />For free.</h2>
+              <p className="lead mt-5 mb-8 max-w-[27rem]">Send me your store link. I'll check it and tell you what to fix first.</p>
+              <Link to="/contact" state={{ service: AUDIT }} className="btn btn-brown mt-auto">Get My Free Audit</Link>
+            </div>
+          </li>
+          <li className="on-orange leaf group flex flex-col bg-orange" style={{ ["--leaf" as string]: "clamp(3.5rem,7vw,6.5rem)" }}>
+            <ShareArt className="mt-9 w-full px-[5%]" />
+            <div className="flex grow flex-col items-start px-7 pt-9 pb-12 sm:px-12 sm:pb-14 lg:pl-16">
+              <h2 className="h1 text-[clamp(1.95rem,3.3vw,2.95rem)]! leading-[1.06]!">You keep the bloom.<br />I earn a petal.</h2>
+              <p className="lead mt-5 mb-8 max-w-[27rem]">I work on commission too. Pay me an agreed share of sales instead of a fixed price, in writing before I start.</p>
+              <Link to="/contact" state={{ service: COMMISSION }} className="btn btn-brown mt-auto">Ask About Commission</Link>
+            </div>
+          </li>
+        </ul>
       </section>
 
       {/* Why: the person doing the work, and four plain promises */}
