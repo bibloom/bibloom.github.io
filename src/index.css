@@ -65,6 +65,10 @@
 /* The flower opens when a page loads, then turns with the scroll where the browser supports it. */
 @keyframes open { from { transform: rotate(-70deg) scale(0); } }
 .petal { transform-origin: 0 0; animation: open 1.1s var(--ease-grow) both; }
+/* Pointing at an offer moves its picture: the petal drifts off, the notes lift. */
+.share, .note rect, .note path, .note text { transition: translate .6s var(--ease-grow); }
+.group:hover .share { translate: 26px -20px; }
+.group:hover .note :is(rect, path, text) { translate: 0 -5px; }
 @supports (animation-timeline: scroll()) {
   @keyframes turn { to { transform: rotate(50deg); } }
   .bloom-turn { transform-origin: 0 0; animation: turn linear both; animation-timeline: scroll(root); animation-range: 0 1600px; }
