@@ -6,7 +6,7 @@ import { services } from "../data/services";
 import { site, whatsappLink } from "../data/site";
 import { WhatsApp } from "./Icon";
 
-const links = [["/pricing", "Pricing"], ["/about", "About"], ["/process", "How I Work"], ["/contact", "Contact"]] as const;
+const links = [["/reviews", "Reviews"], ["/pricing", "Pricing"], ["/about", "About"], ["/process", "How I Work"], ["/contact", "Contact"]] as const;
 const cls = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center whitespace-nowrap px-3 font-medium underline-offset-8 decoration-2 decoration-orange hover:underline ${isActive ? "underline" : ""}`;
 
 export function Header() {
@@ -57,7 +57,8 @@ export function Header() {
                 </div>
               </div>
             </li>
-            {links.map(([to, l]) => <li key={to}><NavLink to={to} className={cls}>{l}</NavLink></li>)}
+            {/* Contact is the button beside this menu */}
+            {links.filter(([to]) => to !== "/contact").map(([to, l]) => <li key={to}><NavLink to={to} className={cls}>{l}</NavLink></li>)}
           </ul>
         </nav>
 
