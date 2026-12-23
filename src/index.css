@@ -33,6 +33,8 @@
   .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.15rem, 4.5vw, 3rem); }
   .band { padding-block: clamp(4.25rem, 9vw, 8rem); }
   .h1 { @apply font-display font-extrabold; font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1; letter-spacing: -0.022em; }
+  .hero-title { font-size: clamp(2.05rem, 9.6vw, 3.9rem); line-height: 1; letter-spacing: -0.024em; }
+  @media (min-width: 64rem) { .hero-title { font-size: clamp(2.9rem, 4.45vw, 3.95rem); } }
   .h2 { @apply font-display font-extrabold; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; letter-spacing: -0.018em; }
   .h3 { @apply font-display font-bold; font-size: 1.375rem; line-height: 1.18; letter-spacing: -0.005em; }
   .lead { font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.55; }
