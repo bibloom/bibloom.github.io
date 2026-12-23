@@ -10,9 +10,9 @@ const beliefs = [
 export default function About() {
   return (
     <>
-      <section className="on-dark bg-brown text-white">
+      <section className="on-dark overflow-hidden bg-brown text-white">
         <div className="wrap grid items-center gap-x-24 gap-y-14 pt-14 pb-20 lg:grid-cols-[1.15fr_.85fr] lg:py-20">
-          <div>
+          <div className="relative z-[1]">
             <h1 className="h1">A store owner's second pair of hands</h1>
             <p className="lead mt-7 max-w-[31rem] text-blush">I build, fix and look after online stores for people who take theirs seriously.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3"><Link to="/contact" className="btn btn-orange">Start a Project</Link><Link to="/portfolio" className="link">See my work</Link></div>

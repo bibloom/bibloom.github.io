@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Faq, FinalCta, Intro } from "../components/Blocks";
+import { Corner, Faq, FinalCta, Intro } from "../components/Blocks";
 import { faqs, industries } from "../data/content";
 import { serviceByPath } from "../data/services";
 
@@ -26,7 +26,7 @@ const problems: [string, string, string][] = [
 export default function Services() {
   return (
     <>
-      <section><div className="wrap pt-16 lg:pt-24"><h1 className="h1 max-w-[14ch]">Shopify and e-commerce services</h1><p className="lead mt-6 max-w-[36rem] text-soft">Pick one or combine several. Not sure what yours is called? <Link to="/services#problems" className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Start from the problem</Link>.</p></div></section>
+      <section className="relative overflow-hidden"><Corner /><div className="wrap relative pt-16 pb-6 lg:pt-24"><h1 className="h1 max-w-[14ch]">Shopify and e-commerce services</h1><p className="lead mt-6 max-w-[36rem] text-soft">Pick one or combine several. Not sure what yours is called? <Link to="/services#problems" className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Start from the problem</Link>.</p></div></section>
       <section className="band"><div className="wrap">
         {groups.map((g) => (
           <div key={g.title} className="grid gap-x-16 gap-y-6 border-t border-line py-12 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[.6fr_1.4fr]">

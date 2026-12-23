@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { FinalCta, Portrait, ProjectCard } from "../components/Blocks";
+import { Bloom, Plant, Sprig } from "../components/Shapes";
 import { DevicePair } from "../components/Work";
 import { processSteps, reasons } from "../data/content";
 import { projects } from "../data/portfolio";
 import { completedJobs, reviews } from "../data/reviews";
-import { offers } from "../data/services";
+import { AUDIT, COMMISSION, offers } from "../data/services";
 import { site, whatsappLink } from "../data/site";
 
 /** Counted from real records: Upwork job history, the service list and the process. */
@@ -23,10 +24,9 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[30%] rounded-bl-[9rem] bg-orange lg:block" />
-        <div className="wrap relative grid items-center gap-x-14 gap-y-14 pt-12 pb-16 lg:min-h-[min(44rem,calc(100svh-4.75rem))] lg:grid-cols-[1fr_1.12fr] lg:py-16">
+        <div className="wrap relative grid items-center gap-x-14 gap-y-24 pt-12 pb-24 lg:min-h-[min(44rem,calc(100svh-7.5rem))] lg:grid-cols-[1fr_1.12fr] lg:py-16">
           <div>
-            <h1 className="h1 hero-title">Your Store Should Be Selling. <span className="block whitespace-nowrap">Let's Make It <span className="text-orange">Bloom</span>.</span></h1>
+            <h1 className="h1 hero-title">Your Store Should Be Selling. <span className="block whitespace-nowrap">Let's Make It <span className="text-orange">Blo<span className="relative">o<Sprig className="absolute bottom-[78%] left-[24%] w-[.92em]" /></span>m</span>.</span></h1>
             <p className="lead mt-6 max-w-[26rem] text-soft">We design, fix and market Shopify stores that shoppers trust.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link to="/contact" className="btn btn-orange">Get My Store Blooming</Link>
@@ -34,8 +34,8 @@ export default function Home() {
             </div>
           </div>
           <div className="relative">
-            <div aria-hidden="true" className="absolute top-[22%] -right-[3rem] -bottom-16 left-[38%] rounded-bl-[4rem] bg-orange lg:hidden" />
-            <DevicePair desktop="belle-home" phone="belle-mobile" name="Belle Distinguée" className="lg:-mr-4" />
+            <Bloom className="absolute top-1/2 left-1/2 w-[108%] max-w-none -translate-1/2 lg:left-[63%] lg:w-[124%]" />
+            <DevicePair desktop="belle-home" phone="belle-mobile" name="Belle Distinguée" className="relative" />
           </div>
         </div>
       </section>
@@ -56,17 +56,25 @@ export default function Home() {
       <section className="band bg-paper">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3"><h2 className="h2">Everything your store needs</h2><Link to="/services" className="link">See all services</Link></div>
-          <ul className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-3">
-            {serviceGroups.map(([g, t]) => <li key={g}><h3 className="font-display text-[1.75rem] leading-tight font-semibold text-brown">{g}</h3><p className="mt-2 max-w-[30ch] text-soft">{t}</p></li>)}
+          <ul className="mt-6 grid gap-y-12 md:grid-cols-3">
+            {serviceGroups.map(([g, t], i) => <li key={g}><div className="border-b-[3px] border-brown"><Plant stage={i as 0 | 1 | 2} className="h-36 w-36 lg:h-56 lg:w-56" /></div><h3 className="mt-7 font-display text-[2rem] leading-tight font-semibold text-brown">{g}</h3><p className="mt-2 max-w-[30ch] text-soft">{t}</p></li>)}
           </ul>
         </div>
       </section>
 
+      {/* Two ways in: the same offers as the announcement bar */}
+      <section id="start" className="on-orange bg-amber text-ink">
+        <div className="wrap band grid gap-x-20 gap-y-16 lg:grid-cols-2">
+          <div className="flex flex-col items-start"><h2 className="h1">We'll find the leaks. Free.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">Send us your store link. We'll check it and tell you what to fix first.</p><Link to="/contact" state={{ service: AUDIT }} className="btn btn-brown mt-auto">Get My Free Audit</Link></div>
+          <div className="flex flex-col items-start"><h2 className="h1">You sell.<br />We earn.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">We work on commission too. Agree a share of sales with us instead of a fixed price, all in writing before we start.</p><Link to="/contact" state={{ service: COMMISSION }} className="btn btn-brown mt-auto">Ask About Commission</Link></div>
+        </div>
+      </section>
+
       {/* Why: the person doing the work, and four plain promises */}
-      <section id="why" className="on-dark bg-brown text-white">
+      <section id="why" className="on-dark overflow-hidden bg-brown text-white">
         <div className="wrap band grid items-center gap-x-24 gap-y-14 lg:grid-cols-[.82fr_1fr]">
           <Portrait className="w-full max-w-[29rem]" />
-          <div>
+          <div className="relative">
             <h2 className="h2">Why store owners choose Bibloom</h2>
             <ul className="mt-10 border-t border-white/20">
               {reasons.map((r) => <li key={r.title} className="border-b border-white/20 py-5"><h3 className="font-display text-[1.4rem] leading-tight font-semibold">{r.title}</h3><p className="mt-1 text-blush">{r.text}</p></li>)}
