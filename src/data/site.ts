@@ -7,8 +7,8 @@ export const site = {
   positioning: "Shopify & E-commerce Solutions",
   tagline: "Helping your store bloom",
 
-  /** TODO: add the founder's full name. While empty, the site says "Founder of Bibloom". */
-  founderName: "",
+  founderName: "Abibat Jimoh",
+  upwork: "https://www.upwork.com/freelancers/~0175151bc303123126",
 
   email: "bibloom.co@gmail.com",
   whatsappNumber: "2348131878510",
@@ -16,8 +16,8 @@ export const site = {
   whatsappMessage:
     "Hello Bibloom, I found your website and I would like to discuss some help with my online store. My store or business is: ",
 
-  /** TODO: set your real domain here and in VITE_SITE_URL. Used for the sitemap, canonical links and share previews. */
-  url: (import.meta.env?.VITE_SITE_URL as string | undefined) ?? "https://bibloom.example",
+  /** The live address. VITE_SITE_URL overrides it. */
+  url: (import.meta.env?.VITE_SITE_URL as string | undefined) ?? "https://bibloom.co",
 
   /** Add real profiles only, e.g. { label: "Instagram", href: "https://instagram.com/..." }. Empty = hidden. */
   socials: [] as { label: string; href: string }[],

@@ -5,13 +5,14 @@ export const values = [
   { title: "Ongoing E-commerce & Marketing Support", text: "Store updates, social media and email handled by someone who already knows your shop.", to: "/store-management" },
 ];
 
-export const reasons = [
-  { icon: "Store", title: "Business-focused approach", text: "An online store is a business, not just a website. We ask about margins, stock and delivery before we talk about colours." },
-  { icon: "ScanSearch", title: "Attention to detail", text: "Layout, navigation, product presentation, functionality and user experience all get a second look, including on small screens." },
-  { icon: "Wrench", title: "Technical problem-solving", text: "Theme issues, broken sections, missing settings and other store problems are traced to a cause and not patched over." },
-  { icon: "Layers", title: "Complete e-commerce support", text: "Development, optimisation, creative work, social media, email marketing and ongoing management, from people who already know your store." },
-  { icon: "MessageCircle", title: "Clear communication", text: "You know what is being worked on, what is next and what we need from you, from the first message to handover." },
-  { icon: "ClipboardCheck", title: "Quality-focused delivery", text: "Important functions are tested and reviewed before a project is called finished." },
+/** "Why store owners choose Bibloom": the worry, then what we do about it. */
+export const worries = [
+  { worry: "What if I pay and nothing happens?", title: "You agree everything first", text: "Scope, price and timeline are confirmed before work begins. After that, you know what is being done and what comes next." },
+  { worry: "I can't have my store go down.", title: "Your live store stays safe", text: "Theme changes are made on a copy. Customers keep shopping, and nothing goes live until you approve it." },
+  { worry: "I don't understand the technical side.", title: "Plain English, always", text: "Tell us what you see. We find the cause of theme errors, missing sections and broken settings, and explain it clearly." },
+  { worry: "A pretty store won't pay my bills.", title: "We think like a business", text: "Your products, delivery and customers come first. Design choices are there to make buying easier." },
+  { worry: "I don't want to manage five freelancers.", title: "Store, social and email together", text: "Build, repairs, graphics, social media and email come from one place, so your offer matches everywhere." },
+  { worry: "What if something is wrong after handover?", title: "Checked before you get it", text: "Menus, products, forms and cart are tested on phone and desktop. You also learn how to edit your store yourself." },
 ];
 
 export const processSteps = [
@@ -24,9 +25,9 @@ export const processSteps = [
 ];
 
 export const industries: { name: string; note: string; img?: string; icon: string }[] = [
-  { name: "Fashion & Apparel", note: "Size guides, variants and lookbooks", img: "fashion-2", icon: "Shirt" },
-  { name: "Beauty & Cosmetics", note: "Routines, shades and ingredients", img: "beauty-1", icon: "Sparkles" },
-  { name: "Health & Wellness", note: "Careful claims and subscriptions", img: "wellness-1", icon: "HeartPulse" },
+  { name: "Fashion & Apparel", note: "Size guides, variants and lookbooks", img: "tile-fashion", icon: "Shirt" },
+  { name: "Beauty & Cosmetics", note: "Routines, shades and ingredients", img: "tile-beauty", icon: "Sparkles" },
+  { name: "Health & Wellness", note: "Careful claims and subscriptions", img: "tile-wellness", icon: "HeartPulse" },
   { name: "Electronics & Technology", note: "Specifications and comparisons", img: "audio-1", icon: "Headphones" },
   { name: "Home & Furniture", note: "Dimensions, materials and rooms", img: "home-3", icon: "Armchair" },
   { name: "Jewellery & Accessories", note: "Gifting, sizing and close-up detail", img: "jewellery-1", icon: "Gem" },
