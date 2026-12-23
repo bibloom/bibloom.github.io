@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import founder from "../assets/founder.webp";
 import type { Project } from "../data/portfolio";
 import { site, whatsappLink } from "../data/site";
+import { Bloom } from "./Shapes";
 import { Shot, SocialWall } from "./Work";
 
 /** Text on the left, one block of colour on the right that runs to the edge of the screen. */
@@ -16,13 +17,17 @@ export function Split({ children, panel, className = "bg-orange", tall }: { chil
   );
 }
 
+/** The flower growing in from the top right corner of a page. */
+export const Corner = () => <Bloom className="absolute -top-[14rem] -right-[8rem] w-[34rem] max-lg:hidden" />;
+
 /** The founder's portrait in one clean frame, with her name set underneath like a gallery label. */
 export const Portrait = ({ eager, className = "" }: { eager?: boolean; className?: string }) => (
-  <figure className={className}>
-    <div className="leaf aspect-[4/5]" style={{ ["--leaf" as string]: "clamp(4rem,9vw,7.5rem)" }}>
+  <figure className={`relative ${className}`}>
+    <Bloom still colors={["var(--color-chestnut)", "#611700"]} className="absolute top-[-9%] left-[-26%] w-[152%] max-w-none" />
+    <div className="leaf relative aspect-[4/5]" style={{ ["--leaf" as string]: "clamp(4rem,9vw,7.5rem)" }}>
       <img src={founder} alt={`${site.founderName}, smiling, in a brown suit and matching headwrap`} width={900} height={1200} loading={eager ? "eager" : "lazy"} className="h-full w-full object-cover object-[50%_20%]" />
     </div>
-    <figcaption className="mt-6 flex items-baseline justify-between gap-4">
+    <figcaption className="relative mt-6 flex items-baseline justify-between gap-4">
       <span className="font-display text-[1.5rem] leading-tight font-semibold">{site.founderName}</span><span className="text-blush">Founder of Bibloom</span>
     </figcaption>
   </figure>
@@ -43,8 +48,9 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 
 export function FinalCta({ title = "Ready to Build a Better E-commerce Business?", text = "Tell us what you need. We'll recommend the next step.", button = "Start a Project", service }: { title?: string; text?: string; button?: string; service?: string }) {
   return (
-    <section className="on-orange bg-orange text-ink">
-      <div className="wrap band grid items-end gap-x-16 gap-y-9 lg:grid-cols-[1.4fr_1fr]">
+    <section className="on-orange relative overflow-hidden bg-orange text-ink">
+      <Bloom still colors={["#ff6d1c", "#ff7a26"]} className="absolute top-1/2 right-[-14rem] w-[64rem] max-w-none -translate-y-1/2" />
+      <div className="wrap band relative grid items-end gap-x-16 gap-y-9 lg:grid-cols-[1.4fr_1fr]">
         <h2 className="h1 max-w-[15ch]">{title}</h2>
         <div><p className="lead max-w-[30rem]">{text}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
