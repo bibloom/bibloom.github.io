@@ -62,6 +62,14 @@
   .faq summary .plus { transition: transform .3s var(--ease-grow); } .faq[open] summary .plus { transform: rotate(45deg); }
 }
 
+/* The flower opens when a page loads, then turns with the scroll where the browser supports it. */
+@keyframes open { from { transform: rotate(-70deg) scale(0); } }
+.petal { transform-origin: 0 0; animation: open 1.1s var(--ease-grow) both; }
+@supports (animation-timeline: scroll()) {
+  @keyframes turn { to { transform: rotate(50deg); } }
+  .bloom-turn { transform-origin: 0 0; animation: turn linear both; animation-timeline: scroll(root); animation-range: 0 1600px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
