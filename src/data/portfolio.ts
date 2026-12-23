@@ -4,7 +4,7 @@
  * copy an entry and change the details. The gallery, filters, project page, homepage and sitemap update themselves.
  * Only fill in `outcome` when the client has confirmed it.
  */
-export type Category = "Store Design" | "Fashion" | "Beauty" | "Product Management" | "Social Media Marketing";
+export type Category = "Store Design" | "Fashion" | "Beauty" | "Gifts & Home" | "Store Support" | "Product Management" | "Social Media Marketing";
 
 export type Project = {
   slug: string;
@@ -51,6 +51,28 @@ export const projects: Project[] = [
     shots: [{ n: "belle-home", alt: "Belle Distinguée homepage with two women in tailored suits", caption: "Homepage" }, { n: "belle-product", alt: "Belle Distinguée product page for a chartreuse suit", caption: "Product page with sizing beside the photos" }],
   },
   {
+    slug: "bookishly",
+    title: "Bookishly",
+    industry: "Literary gifts and books",
+    projectType: "Shopify store",
+    categories: ["Store Design", "Gifts & Home"],
+    services: [{ label: "Store Development", to: "/store-development" }, { label: "Catalogue Management", to: "/product-catalogue-management" }],
+    url: "https://www.bookishly.co.uk",
+    summary: "A cosy Shopify store for book lovers, from candles to monthly book boxes.",
+    overview: [
+      "Bookishly sells gifts for readers: prints, mugs, candles, clothing and book subscriptions. The homepage opens with large photo tiles, so shoppers can go straight to the kind of gift they want.",
+      "With this many products, the menu does a lot of work. Shoppers can browse by product, by collection or by author and title.",
+    ],
+    features: ["Photo tiles that lead straight to collections", "Book subscriptions and one-off gifts", "Filters and sorting on collection pages", "Currency choice for customers abroad", "Newsletter offer for a first order"],
+    considerations: [
+      { title: "Photos set the mood", text: "Warm, lived-in pictures do the selling, while plain lettering and white space keep the page calm." },
+      { title: "Gifts are easy to find", text: "Collections follow the way people shop for a reader: by author, by occasion or by type of gift." },
+      { title: "One tile at a time on a phone", text: "The same tiles stack into a single column, so each collection gets the full width of the screen." },
+    ],
+    cover: "bookishly-home", phone: "bookishly-mobile",
+    shots: [{ n: "bookishly-home", alt: "Bookishly homepage with photo tiles for gifts, candles and book subscriptions", caption: "Homepage" }, { n: "bookishly-collection", alt: "Bookishly book subscriptions collection page", caption: "Book subscriptions collection" }],
+  },
+  {
     slug: "preserve-beauty",
     title: "Preserve Beauty",
     industry: "Hair care and beauty",
@@ -73,6 +95,28 @@ export const projects: Project[] = [
     shots: [{ n: "preserve-home", alt: "Preserve Beauty homepage with a pink banner", caption: "Homepage" }, { n: "preserve-product", alt: "Preserve Beauty hair growth oil product page", caption: "Product page" }],
   },
   {
+    slug: "studio-raton",
+    title: "Studio Raton",
+    industry: "Map prints and home decor",
+    projectType: "Shopify store",
+    categories: ["Store Design", "Gifts & Home"],
+    services: [{ label: "Store Development", to: "/store-development" }, { label: "Catalogue Management", to: "/product-catalogue-management" }],
+    url: "https://studioraton.com",
+    summary: "A playful Shopify store for city map prints and illustrated gifts.",
+    overview: [
+      "Studio Raton sells map prints of cities around the world, along with cards, cushions and other illustrated gifts. The artwork fills the banners and the rest of the page stays out of its way.",
+      "The store serves two kinds of buyer. Shoppers browse by map style, and retailers have their own wholesale route in the menu.",
+    ],
+    features: ["Full-width artwork banners", "Collections by map style", "English and French, in US or Canadian dollars", "A wholesale route for retailers", "Custom map requests"],
+    considerations: [
+      { title: "The art comes first", text: "Banners are filled with the prints themselves, with one short label on top." },
+      { title: "Hundreds of maps, one pattern", text: "Every print is shown and named the same way, so a long collection is quick to scan." },
+      { title: "Two buyers, two routes", text: "Wholesale has its own place in the menu, so retailers do not have to dig for it." },
+    ],
+    cover: "raton-home", phone: "raton-mobile",
+    shots: [{ n: "raton-home", alt: "Studio Raton homepage with an illustrated raccoon and beaver pattern", caption: "Homepage" }, { n: "raton-collection", alt: "Studio Raton Chroma collection of framed city map prints", caption: "Chroma map collection" }],
+  },
+  {
     slug: "beauty-by-tmy",
     title: "Beauty By Tmy",
     industry: "Women's fashion",
@@ -93,6 +137,28 @@ export const projects: Project[] = [
     ],
     cover: "tmy-home", phone: "tmy-mobile",
     shots: [{ n: "tmy-home", alt: "Beauty By Tmy homepage with the headline Look Good, Feel Powerful", caption: "Homepage" }, { n: "tmy-collection", alt: "Beauty By Tmy category page with colour filters", caption: "Category page with search and colour filters" }],
+  },
+  {
+    slug: "pot-gang",
+    title: "Pot Gang",
+    industry: "Grow-your-own boxes",
+    projectType: "Shopify store support",
+    categories: ["Store Support"],
+    services: [{ label: "Store Management", to: "/store-management" }, { label: "Technical Support", to: "/shopify-technical-support" }],
+    url: "https://www.potgang.co.uk",
+    summary: "Support work for a lively Shopify store selling monthly boxes of seeds, pots and compost.",
+    overview: [
+      "Pot Gang sends monthly boxes with everything needed to grow fruit, veg and herbs at home. I worked on the store in a supporting role. The brand and its design are Pot Gang's own.",
+      "It is a good example of a store with one main product. Everything on the homepage leads to the same button.",
+    ],
+    features: ["Monthly subscription box as the main product", "One clear button, repeated down the page", "Gift subscriptions and one-off boxes", "Guarantee and reviews near the top", "A WhatsApp button for quick questions"],
+    considerations: [
+      { title: "One job per page", text: "A single main product means a visitor always knows what to do next." },
+      { title: "Doubts answered early", text: "What is in the box, how it works and what happens if nothing sprouts are all covered before the price." },
+      { title: "Made for thumbs", text: "On a phone, the headline, the benefits and the button all fit on the first screen." },
+    ],
+    cover: "potgang-home", phone: "potgang-mobile",
+    shots: [{ n: "potgang-home", alt: "Pot Gang homepage with photos of home-grown vegetables", caption: "Homepage" }],
   },
   {
     slug: "social-media-client-accounts",
@@ -118,3 +184,6 @@ export const projects: Project[] = [
 /** Only categories that have work in them, in the order they appear. */
 export const categories = [...new Set(projects.flatMap((p) => p.categories))];
 export const projectBySlug = (s?: string) => projects.find((p) => p.slug === s);
+
+/** Extra pages shown on the portfolio page, beyond each store's homepage. Taken from `shots`. */
+export const insidePages = projects.flatMap((p) => p.shots.slice(1).map((shot) => ({ p, shot })));
