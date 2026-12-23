@@ -34,3 +34,38 @@ export function Plant({ stage, className = "" }: { stage: 0 | 1 | 2; className?:
     </svg>
   );
 }
+
+const Note = ({ x, y, w, text }: { x: number; y: number; w: number; text: string }) => (
+  <g className="note" transform={`translate(${x} ${y})`}>
+    <rect width={w} height="44" fill="var(--color-brown)" style={{ clipPath: "inset(0 round 0 15px 0 15px)" }} />
+    <path transform="translate(20 33) rotate(38) scale(.05)" d={PETAL} fill="var(--color-amber)" />
+    <text x="42" y="29" fill="#fff" fontSize="19" fontWeight="600">{text}</text>
+  </g>
+);
+/** A drawn example of an audit: an ordinary product page with three notes on it. Not a real store. */
+export const AuditArt = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 500 330" role="img" aria-label="Example of an audit: a product page with notes reading slow photo, button hard to spot and no delivery info" className={className}>
+    <rect x="92" y="14" width="316" height="306" rx="22" fill="#fff" />
+    <path d="M116 56h60M300 56h22M336 56h22M372 56h14" stroke="var(--color-line)" strokeWidth="9" strokeLinecap="round" />
+    <path d="M116 86h134v158H116Z" fill="#ffe3c2" />
+    <g transform="translate(183 206)">{[-46, 0, 46].map((r) => <path key={r} transform={`rotate(${r}) scale(.17)`} d={PETAL} fill={r ? "var(--color-amber)" : "var(--color-orange)"} />)}<path d="M-25-8h50l-7 38h-36Z" fill="var(--color-brown)" /></g>
+    <path d="M272 98h108M272 122h72" stroke="var(--color-brown)" strokeWidth="11" strokeLinecap="round" />
+    <path d="M272 152h100M272 170h84" stroke="var(--color-line)" strokeWidth="8" strokeLinecap="round" />
+    <rect x="268" y="196" width="116" height="36" rx="5" fill="#f7ece4" />
+    <path d="M116 272h230M116 294h176" stroke="var(--color-line)" strokeWidth="8" strokeLinecap="round" />
+    <Note x={8} y={100} w={162} text="Slow photo" />
+    <Note x={262} y={208} w={232} text="Button hard to spot" />
+    <Note x={26} y={262} w={206} text="No delivery info" />
+  </svg>
+);
+
+/** Commission, drawn: the client keeps the flower and one petal comes away. */
+export const ShareArt = ({ className = "" }: { className?: string }) => (
+  <svg viewBox="0 0 500 330" role="img" aria-label="A flower with one petal lifting away" className={className}>
+    <g transform="translate(222 172)">
+      {Array.from({ length: 9 }, (_, i) => i).filter((i) => i !== 1).map((i) => <path key={i} transform={`rotate(${i * 40 + 12}) scale(.315 .325)`} d={PETAL} fill={i % 2 ? "#ffe3c2" : "#fff"} />)}
+      <circle r="21" fill="var(--color-brown)" />
+      <g className="share"><path transform="translate(80 -58) rotate(56) scale(.315 .325)" d={PETAL} fill="var(--color-brown)" /></g>
+    </g>
+  </svg>
+);
