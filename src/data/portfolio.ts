@@ -103,7 +103,7 @@ export const projects: Project[] = [
     services: [{ label: "Social Media Marketing", to: "/social-media-marketing" }],
     summary: "Instagram work for a clothing label, a restaurant, a streetwear brand and an app.",
     overview: [
-      "These accounts come from our founder's social media client work. They belong to very different businesses, so each has its own style, tone and mix of posts.",
+      "These accounts come from my social media client work. They belong to very different businesses, so each has its own style, tone and mix of posts.",
       "What they share is a tidy profile: a clear description, organised highlights and a grid that tells a new visitor what the business does.",
     ],
     features: ["Aura Threads, a clothing brand in Lagos", "Branches Restaurant in Newcastle upon Tyne", "Haven, a privacy-first social app", "XPLOREFW, a streetwear brand"],

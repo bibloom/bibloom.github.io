@@ -14,7 +14,7 @@ export const site = {
   whatsappNumber: "2348131878510",
   whatsappDisplay: "+234 813 187 8510",
   whatsappMessage:
-    "Hello Bibloom, I found your website and I would like to discuss some help with my online store. My store or business is: ",
+    "Hello Abibat, I found your website and I would like to talk about some help with my online store. My store or business is: ",
 
   /** The live address. VITE_SITE_URL overrides it. */
   url: (import.meta.env?.VITE_SITE_URL as string | undefined) ?? "https://bibloom.co",

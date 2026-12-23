@@ -26,7 +26,7 @@ export type Service = {
   benefits: { title: string; text: string }[];
   processTitle: string;
   process: { title: string; text: string }[];
-  /** Honest limits: what we will not promise. */
+  /** Honest limits: what I will not promise. */
   note?: { title: string; text: string };
   visualCaption: string;
   caseStudies: string[];
@@ -77,21 +77,21 @@ export const services: Service[] = [
     ],
     processTitle: "From idea to open store",
     process: [
-      { title: "Agree what you are selling and to whom", text: "We go through your products, brand assets, markets, delivery areas and any stores you admire." },
+      { title: "Agree what you are selling and to whom", text: "I go through your products, brand assets, markets, delivery areas and any stores you admire." },
       { title: "Map the store", text: "You approve a page list, menu structure and theme choice before design begins." },
       { title: "Design and build", text: "The homepage and product page come first, because they set the pattern for everything else. You review them before the rest is built." },
       { title: "Test, then launch", text: "Menus, forms, variants, discount codes and a test order are checked on desktop and mobile. Then you go live." },
     ],
-    visualCaption: "Preserve Beauty, a Shopify store built by our founder.",
+    visualCaption: "Preserve Beauty, a Shopify store I built.",
     caseStudies: ["preserve-beauty", "belle-distinguee"],
     related: ["/product-catalogue-management", "/creative-services", "/shopify-seo"],
     faqs: [
-      { q: "Do I need a Shopify account before we start?", a: "No. If you do not have one, we help you open it in your own name with your own email address, so you own the store from the beginning. Shopify's subscription is paid directly to Shopify." },
-      { q: "Should I buy a premium theme?", a: "Not always. Many new stores do well on a free theme that has been configured with care. We recommend a paid theme only when it has a feature you need, and we explain the reason first." },
-      { q: "What do you need from me?", a: "Your logo, product list, prices, product photos and delivery details. If some of these are missing, tell us. We can help with graphics, product formatting and page copy." },
-      { q: "Can you add my products too?", a: "Yes. Product upload is part of our catalogue service and can be added to any build. The effort depends on how many products and variants you have." },
+      { q: "Do I need a Shopify account before you start?", a: "No. If you do not have one, I help you open it in your own name with your own email address, so you own the store from the beginning. Shopify's subscription is paid directly to Shopify." },
+      { q: "Should I buy a premium theme?", a: "Not always. Many new stores do well on a free theme that has been configured with care. I recommend a paid theme only when it has a feature you need, and I explain the reason first." },
+      { q: "What do you need from me?", a: "Your logo, product list, prices, product photos and delivery details. If some of these are missing, tell me. I can help with graphics, product formatting and page copy." },
+      { q: "Can you add my products too?", a: "Yes. Product upload is part of my catalogue service and can be added to any build. The effort depends on how many products and variants you have." },
     ],
-    cta: { title: "Tell us what you plan to sell", text: "Share your products, your deadline and any stores you like. We will reply with questions and a suggested scope.", button: "Start your store" },
+    cta: { title: "Tell me what you plan to sell", text: "Share your products, your deadline and any stores you like. I will reply with questions and a suggested scope.", button: "Start your store" },
   },
   {
     path: "/store-redesign",
@@ -105,7 +105,7 @@ export const services: Service[] = [
     visual: "redesign",
     headline: "Keep your store. Fix how it feels to shop.",
     intro:
-      "Your products have moved on, but the storefront still looks like the week you launched. We redesign what holds shoppers back and build the custom sections your theme does not offer, without throwing away what already works.",
+      "Your products have moved on, but the storefront still looks like the week you launched. I redesign what holds shoppers back and build the custom sections your theme does not offer, without throwing away what already works.",
     problemsTitle: "Signs a store has outgrown its design",
     problems: [
       { title: "Every page looks like a different shop", text: "Three button styles, four fonts and banners made in different years. Each edit made sense at the time, but together they weaken trust." },
@@ -127,7 +127,7 @@ export const services: Service[] = [
       {
         id: "customisation",
         title: "Theme customisation and development",
-        intro: "When the theme editor cannot do what you need, we write it. This work tailors your Shopify theme to specific business and design requirements.",
+        intro: "When the theme editor cannot do what you need, I write it. This work tailors your Shopify theme to specific business and design requirements.",
         groups: [
           { title: "Theme code", note: "Clean changes, made on a duplicate theme first.", items: ["Shopify Liquid customisation", "HTML customisation", "Custom CSS", "JavaScript enhancements", "Responsive styling", "Theme layout adjustments", "Theme feature enhancements"] },
           { title: "Custom sections and blocks", note: "Reusable pieces you can edit without touching code.", items: ["Custom Shopify sections", "Custom content blocks", "Dynamic storefront sections", "Section settings configuration", "Theme editor customisation"] },
@@ -144,21 +144,21 @@ export const services: Service[] = [
     ],
     processTitle: "How a redesign stays safe",
     process: [
-      { title: "Walk through the store as a customer", text: "We shop your site on a phone and a laptop, and note where it slows us down or confuses us." },
+      { title: "Walk through the store as a customer", text: "I shop your site on a phone and a laptop, and note where it slows me down or confuses me." },
       { title: "Decide what stays", text: "You get a short list of what to keep, change and remove, in order of importance." },
-      { title: "Work on a copy", text: "Design and code changes are made on a duplicate theme. Your live store keeps selling while we work." },
+      { title: "Work on a copy", text: "Design and code changes are made on a duplicate theme. Your live store keeps selling while I work." },
       { title: "Compare, approve, publish", text: "You review the new version through a private preview link. The old theme stays in your library as a backup." },
     ],
-    visualCaption: "Belle Distinguée, a Shopify store built by our founder.",
+    visualCaption: "Belle Distinguée, a Shopify store I built.",
     caseStudies: ["belle-distinguee", "beauty-by-tmy"],
     related: ["/store-optimisation", "/shopify-technical-support", "/creative-services"],
     faqs: [
-      { q: "Will my store go offline during the redesign?", a: "It should not need to. We work on a duplicate of your theme and publish it only after you approve it. Customers keep seeing your current store until then." },
+      { q: "Will my store go offline during the redesign?", a: "It should not need to. I work on a duplicate of your theme and publish it only after you approve it. Customers keep seeing your current store until then." },
       { q: "Will I lose my products, orders or customers?", a: "No. Products, orders and customers live in your Shopify admin, not in the theme. Changing the design does not remove them." },
-      { q: "Can you customise my existing theme instead of replacing it?", a: "Yes, and it is often the better choice. We look at the theme's condition first and tell you if replacing it would be simpler than repairing it." },
-      { q: "Will custom code survive a theme update?", a: "Theme updates can overwrite custom code. We keep customisations in separate files where possible and tell you what to check before you update." },
+      { q: "Can you customise my existing theme instead of replacing it?", a: "Yes, and it is often the better choice. I look at the theme's condition first and tell you if replacing it would be simpler than repairing it." },
+      { q: "Will custom code survive a theme update?", a: "Theme updates can overwrite custom code. I keep customisations in separate files where possible and tell you what to check before you update." },
     ],
-    cta: { title: "Send us your store link", text: "Tell us which pages bother you most and what you would like customers to do more easily.", button: "Discuss a redesign" },
+    cta: { title: "Send me your store link", text: "Tell me which pages bother you most and what you would like customers to do more easily.", button: "Discuss a redesign" },
   },
   {
     path: "/shopify-technical-support",
@@ -183,7 +183,7 @@ export const services: Service[] = [
     blocks: [
       {
         id: "bug-fixing",
-        title: "Problems we look into",
+        title: "Problems I look into",
         intro: "Technical support restores functionality, resolves errors and improves the reliability of your storefront.",
         groups: [
           { title: "Theme editor and homepage", note: "When you cannot edit the store or parts of it vanish.", items: ["Shopify theme editor errors", "Missing homepage sections", "Broken theme customiser settings", "Theme customisation problems", "Theme installation issues", "Theme update problems"] },
@@ -198,24 +198,24 @@ export const services: Service[] = [
     benefits: [
       { title: "A clear cause, in plain English", text: "You learn what went wrong and what triggered it, which helps you avoid a repeat." },
       { title: "Changes you can undo", text: "Fixes are made on a copy of your theme, so there is always a version to return to." },
-      { title: "Advice about what comes next", text: "If an app or an outdated theme will keep causing trouble, we say so." },
+      { title: "Advice about what comes next", text: "If an app or an outdated theme will keep causing trouble, I say so." },
     ],
     processTitle: "What happens when you report a problem",
     process: [
-      { title: "Tell us what you see", text: "Send the store link, a screenshot and what changed recently: an app, a theme update or an edit." },
-      { title: "We inspect the store", text: "We reproduce the fault and trace it to the theme, an app, a setting or custom code." },
-      { title: "You approve the fix", text: "You hear what we found, what we recommend and what it involves before we change anything." },
-      { title: "Repair, retest, report", text: "We apply the fix, check the affected pages on desktop and mobile, and send you a note of what changed." },
+      { title: "Tell me what you see", text: "Send the store link, a screenshot and what changed recently: an app, a theme update or an edit." },
+      { title: "I inspect the store", text: "I reproduce the fault and trace it to the theme, an app, a setting or custom code." },
+      { title: "You approve the fix", text: "You hear what I found, what I recommend and what it involves before I change anything." },
+      { title: "Repair, retest, report", text: "I apply the fix, check the affected pages on desktop and mobile, and send you a note of what changed." },
     ],
-    note: { title: "Before we promise a fix, we look", text: "Some faults sit inside a third-party app or in Shopify itself, where only their teams can change the code. We inspect the store first, then tell you honestly what we can resolve and who to contact about the rest." },
+    note: { title: "Before I promise a fix, I look", text: "Some faults sit inside a third-party app or in Shopify itself, where only their teams can change the code. I inspect the store first, then tell you honestly what I can resolve and who to contact about the rest." },
     visualCaption: "An illustration: switch between missing and restored homepage sections.",
     caseStudies: [],
     related: ["/store-management", "/store-redesign", "/store-optimisation"],
     faqs: [
-      { q: "My store is broken right now. What should I do first?", a: "Message us on WhatsApp with your store link, a screenshot and the last thing that changed. Avoid deleting apps or publishing another theme until the cause is known, because that can hide the evidence." },
-      { q: "What access will you need?", a: "Usually a collaborator request with permission for themes, and sometimes apps. You approve it from your Shopify admin and can remove it at any time. Please never send us your password." },
-      { q: "Can you fix every issue?", a: "We cannot promise that before inspecting the store. Most theme, layout and settings problems can be worked on directly. Faults inside an app or on Shopify's side may need their support teams." },
-      { q: "Can you recover a section I deleted?", a: "Sometimes. It depends on whether an older theme version, a duplicate theme or the original content still exists. If nothing remains, we can rebuild the section." },
+      { q: "My store is broken right now. What should I do first?", a: "Message me on WhatsApp with your store link, a screenshot and the last thing that changed. Avoid deleting apps or publishing another theme until the cause is known, because that can hide the evidence." },
+      { q: "What access will you need?", a: "Usually a collaborator request with permission for themes, and sometimes apps. You approve it from your Shopify admin and can remove it at any time. Please never send me your password." },
+      { q: "Can you fix every issue?", a: "I cannot promise that before inspecting the store. Most theme, layout and settings problems can be worked on directly. Faults inside an app or on Shopify's side may need their support teams." },
+      { q: "Can you recover a section I deleted?", a: "Sometimes. It depends on whether an older theme version, a duplicate theme or the original content still exists. If nothing remains, I can rebuild the section." },
     ],
     cta: { title: "Describe the problem in your own words", text: "You do not need to know the technical term. A link, a screenshot and “this used to work” is a good start.", button: "Report a problem" },
   },
@@ -231,7 +231,7 @@ export const services: Service[] = [
     visual: "speed",
     headline: "Find what slows shoppers down, then remove it",
     intro:
-      "A slow page and a confusing page lose the same customer. We review how your store loads and how it feels to buy from, then work through the improvements in a sensible order.",
+      "A slow page and a confusing page lose the same customer. I review how your store loads and how it feels to buy from, then work through the improvements in a sensible order.",
     problemsTitle: "Friction hides in ordinary places",
     problems: [
       { title: "Images that weigh too much", text: "A banner straight from the camera can be larger than the rest of the page combined. On mobile data, shoppers wait for it." },
@@ -243,7 +243,7 @@ export const services: Service[] = [
       {
         id: "speed",
         title: "Speed and performance",
-        intro: "We measure first, change what is safe to change, and measure again.",
+        intro: "I measure first, change what is safe to change, and measure again.",
         groups: [
           { title: "Assessment", note: "Where the weight comes from.", items: ["Store speed assessment", "Theme performance review", "App impact assessment", "Mobile performance review", "Unnecessary asset identification", "Unused code review"] },
           { title: "Optimisation", note: "The practical fixes.", items: ["Image optimisation", "Image size reduction", "Script optimisation where appropriate", "Layout stability improvements", "Loading experience improvements"] },
@@ -269,22 +269,22 @@ export const services: Service[] = [
     ],
     processTitle: "Measure, change, measure again",
     process: [
-      { title: "Record a baseline", text: "We test your main templates on mobile and desktop and note the current results." },
-      { title: "Shop the store", text: "We follow the route from landing page to checkout and log each hesitation." },
+      { title: "Record a baseline", text: "I test your main templates on mobile and desktop and note the current results." },
+      { title: "Shop the store", text: "I follow the route from landing page to checkout and log each hesitation." },
       { title: "Fix in order of effect", text: "Safe, high-value changes come first. Anything that affects an app or feature you use is agreed with you." },
-      { title: "Compare and advise", text: "You see before and after measurements, plus what we would do next." },
+      { title: "Compare and advise", text: "You see before and after measurements, plus what I would do next." },
     ],
-    note: { title: "What we do not guarantee", text: "We do not promise a specific PageSpeed score, a loading time, or an increase in sales or conversion. Results depend on your theme, apps, products, traffic and market. We do promise clear measurements and honest advice." },
+    note: { title: "What I do not guarantee", text: "I do not promise a specific PageSpeed score, a loading time, or an increase in sales or conversion. Results depend on your theme, apps, products, traffic and market. I do promise clear measurements and honest advice." },
     visualCaption: "An illustration of a page-weight review, using sample figures.",
     caseStudies: [],
     related: ["/shopify-seo", "/store-redesign", "/integrations-automation"],
     faqs: [
-      { q: "Can you get my store to 100 on PageSpeed?", a: "We do not promise a score. A good shopping experience matters more, and some of what affects the score, such as apps you rely on, cannot be removed without losing a feature. We focus on real improvements and show you the measurements." },
-      { q: "Will you remove my apps?", a: "Only with your approval. We show you what each app adds to the page, then you decide whether it earns its place." },
+      { q: "Can you get my store to 100 on PageSpeed?", a: "I do not promise a score. A good shopping experience matters more, and some of what affects the score, such as apps you rely on, cannot be removed without losing a feature. I focus on real improvements and show you the measurements." },
+      { q: "Will you remove my apps?", a: "Only with your approval. I show you what each app adds to the page, then you decide whether it earns its place." },
       { q: "Can you change the Shopify checkout?", a: "Within the controls Shopify gives your plan. Branding, contact fields, shipping and policy settings are usually available. Deeper changes depend on the plan." },
-      { q: "How will I know it helped?", a: "We record speed measurements before and after, and we can set up reporting so you can follow add-to-cart, checkout and purchase activity over time." },
+      { q: "How will I know it helped?", a: "I record speed measurements before and after, and I can set up reporting so you can follow add-to-cart, checkout and purchase activity over time." },
     ],
-    cta: { title: "Ask for a store review", text: "Send your store link and tell us where you think customers drop off.", button: "Request a review" },
+    cta: { title: "Ask for a store review", text: "Send your store link and tell me where you think customers drop off.", button: "Request a review" },
   },
   {
     path: "/product-catalogue-management",
@@ -298,7 +298,7 @@ export const services: Service[] = [
     visual: "catalogue",
     headline: "A catalogue your customers can actually search",
     intro:
-      "Shoppers cannot buy what they cannot find. We upload, format and organise your products so that names match, variants make sense and every item sits in the right collection.",
+      "Shoppers cannot buy what they cannot find. I upload, format and organise your products so that names match, variants make sense and every item sits in the right collection.",
     problemsTitle: "What a messy catalogue costs you",
     problems: [
       { title: "The same colour has three names", text: "Tan, Camel and Lt. Brown are one colour in your stock room and three in your filters, so customers see a third of the range." },
@@ -309,7 +309,7 @@ export const services: Service[] = [
     blocks: [
       {
         id: "catalogue",
-        title: "What we take care of",
+        title: "What I take care of",
         intro: "A well-organised catalogue with clear product information makes a store easier to shop, easier to search and easier to run.",
         groups: [
           { title: "Product uploads", note: "One product or a full spreadsheet.", items: ["Product uploads", "Bulk product uploads", "Product image uploads", "Product data formatting"] },
@@ -328,20 +328,20 @@ export const services: Service[] = [
     processTitle: "From spreadsheet to storefront",
     process: [
       { title: "Collect the source", text: "Send a spreadsheet, a supplier file, a folder of photos or your current store export." },
-      { title: "Agree the rules", text: "We propose naming, options, tags and collections, and show them on a few sample products." },
+      { title: "Agree the rules", text: "I propose naming, options, tags and collections, and show them on a few sample products." },
       { title: "Upload in batches", text: "The first batch is checked with you before the rest goes in." },
-      { title: "Check the storefront", text: "We test variants, prices, filters and images from the customer's side, not only in the admin." },
+      { title: "Check the storefront", text: "I test variants, prices, filters and images from the customer's side, not only in the admin." },
     ],
     visualCaption: "An illustration of product data before and after tidying.",
     caseStudies: ["beauty-by-tmy", "belle-distinguee"],
     related: ["/store-management", "/creative-services", "/shopify-seo"],
     faqs: [
-      { q: "How should I send my products?", a: "A spreadsheet works best, with one row per product or variant. If you only have photos and notes, we can build the spreadsheet from them." },
-      { q: "Can you move products from another platform?", a: "Yes, if your current platform can export product data. We clean the export and format it for Shopify before importing." },
-      { q: "Do you write product descriptions?", a: "We can format and improve descriptions, and write search-friendly ones from accurate details you provide. We do not make up product claims." },
-      { q: "Will a bulk upload overwrite my existing products?", a: "It can if it is not prepared carefully. We take a backup export first and test the import on a few products before running it in full." },
+      { q: "How should I send my products?", a: "A spreadsheet works best, with one row per product or variant. If you only have photos and notes, I can build the spreadsheet from them." },
+      { q: "Can you move products from another platform?", a: "Yes, if your current platform can export product data. I clean the export and format it for Shopify before importing." },
+      { q: "Do you write product descriptions?", a: "I can format and improve descriptions, and write search-friendly ones from accurate details you provide. I do not make up product claims." },
+      { q: "Will a bulk upload overwrite my existing products?", a: "It can if it is not prepared carefully. I take a backup export first and test the import on a few products before running it in full." },
     ],
-    cta: { title: "How many products do you have?", text: "Tell us the rough number, how many variants they have and the form your product data is in now.", button: "Get catalogue help" },
+    cta: { title: "How many products do you have?", text: "Tell me the rough number, how many variants they have and the form your product data is in now.", button: "Get catalogue help" },
   },
   {
     path: "/shopify-seo",
@@ -355,7 +355,7 @@ export const services: Service[] = [
     visual: "search",
     headline: "Help people searching for your products find your store",
     intro:
-      "Search engines read your store differently from customers. We make sure your pages say clearly what they sell, link to each other sensibly and have no technical faults keeping them out of the index.",
+      "Search engines read your store differently from customers. I make sure your pages say clearly what they sell, link to each other sensibly and have no technical faults keeping them out of the index.",
     problemsTitle: "Why good products stay invisible",
     problems: [
       { title: "Titles written for your stock room", text: "“ELLA-02 Brown” means something to you. Someone searching for a brown leather tote will never type it." },
@@ -383,22 +383,22 @@ export const services: Service[] = [
       { title: "Fewer hidden faults", text: "Broken links, duplicate pages and indexing problems are listed, explained and fixed where possible." },
       { title: "A foundation you keep", text: "Unlike an advert, a well-structured page keeps doing its job after the work is finished." },
     ],
-    processTitle: "How we approach a store's SEO",
+    processTitle: "How I approach a store's SEO",
     process: [
-      { title: "Audit", text: "We check indexing, structure, titles, links, images and content across your main templates." },
-      { title: "Match pages to searches", text: "We work out which searches each collection and product should answer, and spot the gaps." },
+      { title: "Audit", text: "I check indexing, structure, titles, links, images and content across your main templates." },
+      { title: "Match pages to searches", text: "I work out which searches each collection and product should answer, and spot the gaps." },
       { title: "Improve the pages", text: "Titles, descriptions, headings, alt text and internal links are updated, starting with the most valuable pages." },
       { title: "Set up tracking", text: "Search Console is connected so you can see impressions, clicks and any new problems." },
     ],
-    note: { title: "No first-page promises", text: "Nobody controls Google's rankings, so we do not guarantee first-page positions or a set amount of organic traffic. SEO also takes time to show. What we can do is make your store clear, sound and useful, and show you the data." },
+    note: { title: "No first-page promises", text: "Nobody controls Google's rankings, so I do not guarantee first-page positions or a set amount of organic traffic. SEO also takes time to show. What I can do is make your store clear, sound and useful, and show you the data." },
     visualCaption: "An illustration of a search listing before and after rewriting.",
     caseStudies: [],
     related: ["/product-catalogue-management", "/store-optimisation", "/social-media-marketing"],
     faqs: [
       { q: "How long does SEO take?", a: "Technical fixes can be picked up once search engines revisit your pages. Changes in visibility usually take months rather than days, and depend on competition and your store's history." },
-      { q: "Can you guarantee the first page of Google?", a: "No, and be careful of anyone who does. We guarantee the work: what was checked, what was changed and why." },
+      { q: "Can you guarantee the first page of Google?", a: "No, and be careful of anyone who does. I guarantee the work: what was checked, what was changed and why." },
       { q: "I have a new store. Is SEO worth it yet?", a: "The basics are. Good titles, clean URLs, alt text and Search Console are easier to set up now than to repair across hundreds of products later." },
-      { q: "Do you use AI to write descriptions?", a: "We may use tools to help with drafting, but every description is checked and edited against your real product details before it goes live." },
+      { q: "Do you use AI to write descriptions?", a: "I may use tools to help with drafting, but every description is checked and edited against your real product details before it goes live." },
     ],
     cta: { title: "Find out what search engines see", text: "Send your store link and the products you most want to be found for.", button: "Ask about SEO" },
   },
@@ -414,7 +414,7 @@ export const services: Service[] = [
     visual: "flow",
     headline: "Let your store handle the repeat work",
     intro:
-      "Reviews, stock updates, cart reminders and customer tags do not need a person each time. We connect the right tools to Shopify, configure them properly and check that they work together.",
+      "Reviews, stock updates, cart reminders and customer tags do not need a person each time. I connect the right tools to Shopify, configure them properly and check that they work together.",
     problemsTitle: "When tools create more work",
     problems: [
       { title: "Installed, never configured", text: "The app is live on default settings, in the wrong colours, asking for reviews before the parcel arrives." },
@@ -437,7 +437,7 @@ export const services: Service[] = [
       {
         id: "automation",
         title: "Automation and email systems",
-        intro: "This is setup work: we build the workflows, connect them and test them. If you want someone to plan, write and send your campaigns each month, that is our Email Marketing service.",
+        intro: "This is setup work: I build the workflows, connect them and test them. If you want someone to plan, write and send your campaigns each month, that is my Email Marketing service.",
         groups: [
           { title: "Automated customer emails", note: "Triggered by what a customer does.", items: ["Email marketing integration", "Welcome email workflows", "Abandoned cart recovery setup", "Customer follow-up workflows", "Post-purchase communication workflows", "Order notification configuration"] },
           { title: "Segments and systems", note: "The rules behind the messages.", items: ["Customer segmentation setup", "Marketing automation configuration", "Customer retention systems", "Integration of automation tools"] },
@@ -448,25 +448,25 @@ export const services: Service[] = [
     benefits: [
       { title: "Fewer manual steps", text: "Information moves between your tools without copy and paste." },
       { title: "Faster, more consistent replies", text: "Order updates, answers and follow-ups go out on time, even when you are busy packing." },
-      { title: "Only the tools you need", text: "We suggest removing overlap before adding anything new, which helps your costs and your page speed." },
+      { title: "Only the tools you need", text: "I suggest removing overlap before adding anything new, which helps your costs and your page speed." },
     ],
     processTitle: "Connecting tools without surprises",
     process: [
-      { title: "List what you use and what you repeat", text: "We go through your current apps and the tasks your team does by hand." },
+      { title: "List what you use and what you repeat", text: "I go through your current apps and the tasks your team does by hand." },
       { title: "Choose the tools", text: "You get a recommendation with running costs and trade-offs before anything is installed." },
       { title: "Configure and match your brand", text: "Settings, triggers, timing and styling are set up, with permissions kept to what is needed." },
-      { title: "Test with real scenarios", text: "We place test orders, abandon a test cart and follow each message through to the inbox." },
+      { title: "Test with real scenarios", text: "I place test orders, abandon a test cart and follow each message through to the inbox." },
     ],
     visualCaption: "An illustration of an abandoned-cart workflow, from trigger to follow-up.",
     caseStudies: [],
     related: ["/email-marketing", "/store-optimisation", "/store-management"],
     faqs: [
-      { q: "What is the difference between this and Email Marketing?", a: "Here we set up the system: the platform connection, the workflows and the triggers. Email Marketing is ongoing: strategy, copywriting, campaigns, sending and reporting. You can take either one, or both." },
-      { q: "Who pays for the apps?", a: "App subscriptions are billed to your store by the app or Shopify, separately from our fee. We tell you the listed cost before you install anything." },
-      { q: "Can you connect a tool that has no Shopify app?", a: "Often, through a connector or an API, if the tool supports it. We check what is possible before you commit." },
-      { q: "Can you help with payments?", a: "We can help configure the payment and checkout settings Shopify supports in your country. Identity checks and bank details must be completed by you, as the account owner." },
+      { q: "What is the difference between this and Email Marketing?", a: "Here I set up the system: the platform connection, the workflows and the triggers. Email Marketing is ongoing: strategy, copywriting, campaigns, sending and reporting. You can take either one, or both." },
+      { q: "Who pays for the apps?", a: "App subscriptions are billed to your store by the app or Shopify, separately from my fee. I tell you the listed cost before you install anything." },
+      { q: "Can you connect a tool that has no Shopify app?", a: "Often, through a connector or an API, if the tool supports it. I check what is possible before you commit." },
+      { q: "Can you help with payments?", a: "I can help configure the payment and checkout settings Shopify supports in your country. Identity checks and bank details must be completed by you, as the account owner." },
     ],
-    cta: { title: "Which task would you like to stop doing by hand?", text: "Tell us the apps you use now and the jobs that take up your time.", button: "Plan an integration" },
+    cta: { title: "Which task would you like to stop doing by hand?", text: "Tell me the apps you use now and the jobs that take up your time.", button: "Plan an integration" },
   },
   {
     path: "/store-management",
@@ -480,7 +480,7 @@ export const services: Service[] = [
     visual: "calendar",
     headline: "Someone to look after the store while you run the business",
     intro:
-      "A store is never finished. Prices change, stock runs out, the Easter banner is still up in June. We take on the regular upkeep, so your storefront stays accurate, organised and ready for the next promotion.",
+      "A store is never finished. Prices change, stock runs out, the Easter banner is still up in June. I take on the regular upkeep, so your storefront stays accurate, organised and ready for the next promotion.",
     problemsTitle: "Small things that pile up",
     problems: [
       { title: "Sold-out items on the homepage", text: "The first product a visitor clicks is unavailable, and they do not click a second." },
@@ -492,7 +492,7 @@ export const services: Service[] = [
       {
         id: "management",
         title: "What ongoing management includes",
-        intro: "Regular support helps you keep a consistent, organised storefront. We agree the tasks and frequency around your sales calendar.",
+        intro: "Regular support helps you keep a consistent, organised storefront. I agree the tasks and frequency around your sales calendar.",
         groups: [
           { title: "Products and stock", note: "Keeping the range accurate.", items: ["Product uploads", "Product updates", "Collection updates", "Catalogue organisation", "Inventory updates"] },
           { title: "Content and promotions", note: "Keeping the store current.", items: ["Banner updates", "Homepage content updates", "Seasonal promotional updates", "Discount configuration", "Store content management"] },
@@ -508,21 +508,21 @@ export const services: Service[] = [
     ],
     processTitle: "How a month works",
     process: [
-      { title: "Plan the month", text: "You share launches, promotions and priorities. We put them on a simple schedule." },
-      { title: "Send requests as they come", text: "Use WhatsApp or email. We confirm each request and when to expect it." },
-      { title: "Update and check", text: "Changes are made, then viewed on desktop and mobile before we mark them done." },
-      { title: "Review together", text: "At the end of the month you see what was completed, what we noticed and what to plan next." },
+      { title: "Plan the month", text: "You share launches, promotions and priorities. I put them on a simple schedule." },
+      { title: "Send requests as they come", text: "Use WhatsApp or email. I confirm each request and when to expect it." },
+      { title: "Update and check", text: "Changes are made, then viewed on desktop and mobile before I mark them done." },
+      { title: "Review together", text: "At the end of the month you see what was completed, what I noticed and what to plan next." },
     ],
     visualCaption: "An example month of store upkeep.",
     caseStudies: [],
     related: ["/product-catalogue-management", "/social-media-marketing", "/shopify-technical-support"],
     faqs: [
-      { q: "Is there a minimum contract?", a: "We agree the scope and period with you before starting. Tell us what you need each month and we will suggest an arrangement that fits it." },
-      { q: "Can I send urgent requests?", a: "Yes. Message us on WhatsApp and tell us it is urgent. We will say when we can start before you rely on it." },
+      { q: "Is there a minimum contract?", a: "I agree the scope and period with you before starting. Tell me what you need each month and I will suggest an arrangement that fits it." },
+      { q: "Can I send urgent requests?", a: "Yes. Message me on WhatsApp and tell me it is urgent. I will say when I can start before you rely on it." },
       { q: "Will you have access to my whole store?", a: "Only what the work requires. Shopify lets you choose permissions for each person, and you can remove access at any time." },
-      { q: "Do you also answer customer messages?", a: "Comments and messages on social media can be covered by our social media management service. For store support inboxes, tell us your volume and we will discuss what is realistic." },
+      { q: "Do you also answer customer messages?", a: "Comments and messages on social media can be covered by my social media management service. For store support inboxes, tell me your volume and I will discuss what is realistic." },
     ],
-    cta: { title: "What would you hand over first?", text: "List the updates you do each week. We will suggest which ones to take off your plate.", button: "Discuss monthly support" },
+    cta: { title: "What would you hand over first?", text: "List the updates you do each week. I will suggest which ones to take off your plate.", button: "Discuss monthly support" },
   },
   {
     path: "/creative-services",
@@ -536,7 +536,7 @@ export const services: Service[] = [
     visual: "banners",
     headline: "Product visuals that do the explaining",
     intro:
-      "Customers cannot pick your product up, so the image has to do that job. We design banners, product graphics and campaign visuals that fit your store, your brand and the space they will appear in.",
+      "Customers cannot pick your product up, so the image has to do that job. I design banners, product graphics and campaign visuals that fit your store, your brand and the space they will appear in.",
     problemsTitle: "Why store graphics fall flat",
     problems: [
       { title: "Banner text nobody can read on a phone", text: "The headline is baked into a wide image, so on mobile it shrinks to the size of a caption or gets cut off." },
@@ -547,7 +547,7 @@ export const services: Service[] = [
     blocks: [
       {
         id: "creative",
-        title: "What we create",
+        title: "What I create",
         intro: "Creative work complements your store build, redesign or marketing, and improves how your products are presented.",
         groups: [
           { title: "Store banners", note: "Supplied in desktop and mobile versions.", items: ["Shopify homepage banners", "Collection banners", "Sale graphics", "Seasonal campaign graphics", "Promotional graphics"] },
@@ -565,20 +565,20 @@ export const services: Service[] = [
     ],
     processTitle: "From brief to finished files",
     process: [
-      { title: "Brief", text: "Tell us the product, the offer, where the graphic will appear and any brand rules." },
-      { title: "Direction", text: "We share a first design for the main piece, so you can react before we make the full set." },
+      { title: "Brief", text: "Tell me the product, the offer, where the graphic will appear and any brand rules." },
+      { title: "Direction", text: "I share a first design for the main piece, so you can react before I make the full set." },
       { title: "Produce the set", text: "The approved look is applied to each size and placement you need." },
-      { title: "Deliver and place", text: "You receive labelled files. If you like, we upload them to the store and check them on mobile." },
+      { title: "Deliver and place", text: "You receive labelled files. If you like, I upload them to the store and check them on mobile." },
     ],
-    note: { title: "How we use AI in visuals", text: "Some videos and scenes are made with AI assistance. We tell you when that is the case, and we keep your product true to life: no features, sizes or results it does not have." },
-    visualCaption: "The homepage banner on Preserve Beauty, a store built by our founder.",
+    note: { title: "How I use AI in visuals", text: "Some videos and scenes are made with AI assistance. I tell you when that is the case, and I keep your product true to life: no features, sizes or results it does not have." },
+    visualCaption: "The homepage banner on Preserve Beauty, a store I built.",
     caseStudies: ["preserve-beauty", "social-media-client-accounts"],
     related: ["/social-media-marketing", "/store-development", "/store-management"],
     faqs: [
-      { q: "Do I need professional photos?", a: "They help, but clear photos taken in daylight on a plain background are often enough for us to clean up and work with. We will tell you if a photo needs to be retaken." },
-      { q: "What are AI-assisted product videos?", a: "Short video adverts made from your product images with the help of AI tools, then edited by hand. They suit simple product showcases. We check that the product still looks like the real one." },
-      { q: "Can I edit the graphics later?", a: "Tell us at the start if you want editable files and which tool you use, and we will include that in the scope." },
-      { q: "Do you design logos?", a: "Our focus is store and campaign graphics. We can prepare branding assets for your store from an existing logo. Ask us if you need more than that." },
+      { q: "Do I need professional photos?", a: "They help, but clear photos taken in daylight on a plain background are often enough for me to clean up and work with. I will tell you if a photo needs to be retaken." },
+      { q: "What are AI-assisted product videos?", a: "Short video adverts made from your product images with the help of AI tools, then edited by hand. They suit simple product showcases. I check that the product still looks like the real one." },
+      { q: "Can I edit the graphics later?", a: "Tell me at the start if you want editable files and which tool you use, and I will include that in the scope." },
+      { q: "Do you design logos?", a: "My focus is store and campaign graphics. I can prepare branding assets for your store from an existing logo. Ask me if you need more than that." },
     ],
     cta: { title: "What are you promoting next?", text: "Share the product, the date and where you need the visuals to appear.", button: "Request creative work" },
   },
@@ -594,7 +594,7 @@ export const services: Service[] = [
     visual: "social",
     headline: "Show up every week, even when you are busy packing orders",
     intro:
-      "Most store owners do not run out of ideas. They run out of time. We plan, design, write and publish your social content, look after the comments and point the right people towards your store.",
+      "Most store owners do not run out of ideas. They run out of time. I plan, design, write and publish your social content, look after the comments and point the right people towards your store.",
     problemsTitle: "The usual social media story",
     problems: [
       { title: "Five posts, then silence", text: "You start strong in January. By the third week orders pick up, posting stops and the page looks abandoned." },
@@ -605,7 +605,7 @@ export const services: Service[] = [
     blocks: [
       {
         id: "social",
-        title: "What we can run for you",
+        title: "What I can run for you",
         intro: "This service helps you stay consistent, present your products well and bring relevant visitors to your store.",
         groups: [
           { title: "Strategy and research", note: "Deciding what to say, to whom, and where.", items: ["Social media strategy", "Competitor and audience research", "Hashtag and keyword research", "Social media account setup and profile optimisation"] },
@@ -620,26 +620,26 @@ export const services: Service[] = [
     benefits: [
       { title: "A page that looks open for business", text: "When someone checks your profile before buying, they see recent posts and answered questions." },
       { title: "Content with a job", text: "Each post teaches, shows, answers or sells. You can see which in the calendar before it goes out." },
-      { title: "Store and social in step", text: "Because we work on stores too, the offer in the post matches the banner, the price and the page it links to." },
+      { title: "Store and social in step", text: "Because I work on stores too, the offer in the post matches the banner, the price and the page it links to." },
     ],
     processTitle: "A month of social, step by step",
     process: [
-      { title: "Learn the brand", text: "We study your products, customers, competitors and past posts, and agree goals and tone." },
+      { title: "Learn the brand", text: "I study your products, customers, competitors and past posts, and agree goals and tone." },
       { title: "Plan the calendar", text: "You see the month's topics, formats and dates in one place, and approve them." },
       { title: "Create and publish", text: "Posts, captions and videos are produced, approved and scheduled. Comments and messages are handled as agreed." },
       { title: "Report and adjust", text: "You get a plain monthly report. The next calendar is based on what it shows." },
     ],
-    note: { title: "Clear about costs and results", text: "Advertising spend is separate from our service fee and is paid by you directly to the platform. We do not guarantee follower growth, viral posts, reach or sales. We commit to the plan, the content, the publishing and honest reporting." },
-    visualCaption: "Instagram accounts from our founder's client work.",
+    note: { title: "Clear about costs and results", text: "Advertising spend is separate from my service fee and is paid by you directly to the platform. I do not guarantee follower growth, viral posts, reach or sales. I commit to the plan, the content, the publishing and honest reporting." },
+    visualCaption: "Instagram accounts from my client work.",
     caseStudies: ["social-media-client-accounts"],
     related: ["/email-marketing", "/creative-services", "/store-development"],
     faqs: [
-      { q: "Which platforms do you manage?", a: "We recommend platforms based on where your customers are and what you can sustain. For most product brands that means starting with one or two, such as Instagram, TikTok or Facebook, and doing them well." },
-      { q: "Is advertising spend included in the fee?", a: "No. Your service fee covers our work. Ad spend is a separate budget that you set and pay to the platform directly, from your own ad account." },
+      { q: "Which platforms do you manage?", a: "I recommend platforms based on where your customers are and what you can sustain. For most product brands that means starting with one or two, such as Instagram, TikTok or Facebook, and doing them well." },
+      { q: "Is advertising spend included in the fee?", a: "No. Your service fee covers my work. Ad spend is a separate budget that you set and pay to the platform directly, from your own ad account." },
       { q: "Will I approve posts before they go live?", a: "Yes. You see the calendar and the content before publishing. Some clients later choose to approve only the plan, and that is up to you." },
-      { q: "Can you guarantee followers or sales?", a: "No. Anyone who guarantees them is guessing or buying them. We report what happened and use it to improve the next month." },
+      { q: "Can you guarantee followers or sales?", a: "No. Anyone who guarantees them is guessing or buying them. I report what happened and use it to improve the next month." },
     ],
-    cta: { title: "Tell us about your brand and your pages", text: "Include your social links, how often you post now and what you would like social media to do for the store.", button: "Plan my social media" },
+    cta: { title: "Tell me about your brand and your pages", text: "Include your social links, how often you post now and what you would like social media to do for the store.", button: "Plan my social media" },
   },
   {
     path: "/email-marketing",
@@ -653,7 +653,7 @@ export const services: Service[] = [
     visual: "email",
     headline: "Stay in touch with people who already like your store",
     intro:
-      "Your subscribers asked to hear from you. We plan, write, design and send the emails that keep the conversation going, recover missed orders and give past customers a good reason to buy again.",
+      "Your subscribers asked to hear from you. I plan, write, design and send the emails that keep the conversation going, recover missed orders and give past customers a good reason to buy again.",
     problemsTitle: "What goes wrong with store emails",
     problems: [
       { title: "A list nobody writes to", text: "Hundreds of customers have opted in, and the last email went out two sales ago." },
@@ -664,7 +664,7 @@ export const services: Service[] = [
     blocks: [
       {
         id: "email",
-        title: "What we can run for you",
+        title: "What I can run for you",
         intro: "Email marketing helps you stay in touch with subscribers, recover missed orders and encourage repeat purchases. If you only need the workflows connected, see Integrations & Automation.",
         groups: [
           { title: "Strategy and setup", note: "The right platform, connected and trusted.", items: ["Email marketing strategy", "Email platform selection and setup", "Sender domain authentication and deliverability checks", "Sign-up forms and permission-based list growth", "Audience segmentation"] },
@@ -681,24 +681,24 @@ export const services: Service[] = [
       { title: "A calm, regular rhythm", text: "Planned campaigns replace last-minute blasts, for you and for your readers." },
       { title: "Learning you can use elsewhere", text: "The subject lines and products people respond to also inform your store and social content." },
     ],
-    processTitle: "How we run your email",
+    processTitle: "How I run your email",
     process: [
-      { title: "Check the foundations", text: "We review your platform, list, permissions, domain records and past results." },
+      { title: "Check the foundations", text: "I review your platform, list, permissions, domain records and past results." },
       { title: "Plan the messages", text: "You approve a campaign calendar and the key automated emails." },
       { title: "Write, design, test", text: "Each email is written, built in your template, and tested on mobile and desktop. You approve it before it sends." },
-      { title: "Send and report", text: "We send to the right segment, then share what people opened, clicked and bought, and what we will change." },
+      { title: "Send and report", text: "I send to the right segment, then share what people opened, clicked and bought, and what I will change." },
     ],
-    note: { title: "Permission first", text: "Emails are only sent to people who have agreed to receive them, always with a clear unsubscribe option. We do not use bought lists. We also do not guarantee open rates, click rates, inbox placement or revenue." },
+    note: { title: "Permission first", text: "Emails are only sent to people who have agreed to receive them, always with a clear unsubscribe option. I do not use bought lists. I also do not guarantee open rates, click rates, inbox placement or revenue." },
     visualCaption: "Example email layouts, ready to carry your branding.",
     caseStudies: [],
     related: ["/integrations-automation", "/social-media-marketing", "/store-optimisation"],
     faqs: [
-      { q: "Which email platform should I use?", a: "It depends on your list size, budget and how much automation you need. We compare suitable options with you, and if your current platform does the job we will tell you to keep it." },
-      { q: "Can I use a list I bought or collected elsewhere?", a: "We only send to people who agreed to hear from your store. Bought lists harm your sender reputation and can break the law in many countries." },
+      { q: "Which email platform should I use?", a: "It depends on your list size, budget and how much automation you need. I compare suitable options with you, and if your current platform does the job I will tell you to keep it." },
+      { q: "Can I use a list I bought or collected elsewhere?", a: "I only send to people who agreed to hear from your store. Bought lists harm your sender reputation and can break the law in many countries." },
       { q: "How often should I email customers?", a: "Often enough to be remembered, not so often that people tune out. Many stores begin with two to four emails a month plus automated messages, then adjust using the results." },
       { q: "Is this different from automation setup?", a: "Yes. Automation setup connects the platform and builds the workflows once. Email Marketing is the ongoing planning, writing, sending and reporting. They work well together." },
     ],
-    cta: { title: "Tell us about your list", text: "Roughly how many subscribers you have, which platform you use and when you last emailed them.", button: "Plan my email marketing" },
+    cta: { title: "Tell me about your list", text: "Roughly how many subscribers you have, which platform you use and when you last emailed them.", button: "Plan my email marketing" },
   },
 ];
 
@@ -724,7 +724,7 @@ export const offers: Record<string, Offer> = {
 };
 
 /** Options for the enquiry form: every major category in the catalogue. */
-/** Offers from the announcement bar. The form asks for less when someone picks the audit. */
+/** The two offers in the amber homepage section. The form asks for less when someone picks the audit. */
 export const AUDIT = "Free store audit";
 export const COMMISSION = "Commission-based project";
 export const enquiryServices = [
