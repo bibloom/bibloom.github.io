@@ -28,7 +28,7 @@ export function Footer() {
           {site.socials.length > 0 && <ul className="mt-3">{site.socials.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className={a}>{s.label}</a></li>)}</ul>}
         </div>
       </div>
-      <div className="border-t border-line"><div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-1 py-6 text-[.95rem] text-soft"><p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p><p>Bibloom is an independent service provider and is not part of Shopify.</p></div></div>
+      <div className="border-t border-line"><div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-1 py-6 text-[.95rem] text-soft"><p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p></div></div>
     </footer>
   );
 }
