@@ -7,7 +7,7 @@ const t = (s: string) => `${s} | ${site.name}`;
 
 /** Titles and descriptions for every route. Also used to prerender pages and build the sitemap. */
 export const routes: Record<string, Meta> = {
-  "/": { title: `${site.name} | Shopify Design, Support & Marketing`, description: "Bibloom builds, redesigns, fixes and manages Shopify stores, with SEO, creative work, social media and email marketing for growing online businesses." },
+  "/": { title: `${site.name} | Shopify Portfolio of ${site.founderName}`, description: "The portfolio of Abibat Jimoh, founder of Bibloom: Shopify stores, redesigns and social media for fashion and beauty brands, with services and a free store audit." },
   "/services": { title: t("Shopify & E-commerce Services"), description: "Every Bibloom service in one place: store development, redesign, technical support, optimisation, catalogue, SEO, automation, creative, social and email." },
   ...Object.fromEntries(services.map((s) => [s.path, { title: t(s.metaTitle), description: s.metaDescription }])),
   "/portfolio": { title: t("Portfolio"), description: "Online stores and social media accounts by Abibat Jimoh of Bibloom: Belle Distinguée, Preserve Beauty, Beauty By Tmy and more." },
