@@ -8,9 +8,6 @@ export function Mock({ label, children, className = "", style }: { label: string
     </div>
   );
 }
-export const Monitor = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`dv-mon ${className}`}><div className="scr">{children}</div><div className="neck" /><div className="foot" /></div>
-);
 export const Phone = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <div className={`dv-ph ${className}`}><div className="bz">{children}</div></div>
 );

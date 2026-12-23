@@ -5,13 +5,8 @@
 .mk-ph { position: relative; overflow: hidden; }
 
 /* Devices */
-.dv-mon { position: relative; container-type: inline-size; }
-.dv-mon .scr { border: 1.5cqw solid #1b0a04; border-bottom-width: 1.5cqw; border-radius: 1.7cqw; background: #1b0a04; overflow: hidden; box-shadow: 0 0 0 .25cqw #7b4a37, 0 2.6cqw 5cqw rgb(27 10 4 / .45); }
-.dv-mon .scr > .mk { border-radius: .5cqw; aspect-ratio: 16/10; }
-.dv-mon .neck { width: 20cqw; height: 6.5cqw; margin: 0 auto; background: linear-gradient(#a98a7c, #e0ccc0 60%); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
-.dv-mon .foot { width: 33cqw; height: 1.2cqw; margin: 0 auto; background: #ead9ce; border-radius: 1cqw 1cqw .3cqw .3cqw; }
 .dv-ph { container-type: inline-size; }
-.dv-ph .bz { border: 3.6cqw solid #1b0a04; border-radius: 14cqw; overflow: hidden; background: #1b0a04; box-shadow: 0 0 0 .9cqw #8d5f4b, 0 7cqw 13cqw rgb(27 10 4 / .42); position: relative; }
+.dv-ph .bz { border: 2.6cqw solid #1b0a04; border-radius: 12cqw; overflow: hidden; background: #1b0a04; position: relative; }
 .dv-ph .bz > .mk { border-radius: 10cqw; }
 
 /* Panels: editor, tables, charts */
