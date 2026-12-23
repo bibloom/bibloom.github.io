@@ -1,6 +1,6 @@
 # Bibloom website
 
-React, TypeScript, Tailwind CSS and Vite. 17 pages, 9 demonstration case studies and a 404 page.
+React, TypeScript, Tailwind CSS and Vite. 17 pages, a page for each portfolio project and a 404 page.
 
 ## Run it
     npm install
@@ -38,13 +38,8 @@ Rebuild after changing `.env`.
 | Page titles and descriptions | `src/lib/seo.ts` |
 | Colours and type | top of `src/index.css` |
 
-### Add a real project
-Copy an entry in `src/data/portfolio.ts`, set `demo: false`, remove `mock`, and add your images:
+### Add a project
+Save screenshots as WebP in `src/assets/work` (about 1400px wide for desktop, 485 x 990 for phones), then copy an entry in `src/data/portfolio.ts` and change the details. Filters, cards, the project page and the sitemap update themselves. The first four projects appear on the homepage. Add `outcome` only when the client has confirmed it.
 
-    cover: { src: "/work/my-client.webp", alt: "Homepage of ..." },
-    screenshots: [{ src: "/work/my-client-home.webp", alt: "...", caption: "Homepage", wide: true }],
-
-Put the images in `public/work/`. Filters, cards, the case study page and the sitemap update themselves. Add `outcome` only when the client has confirmed it. The first six projects appear on the homepage.
-
-## Images
-Product pictures in `src/assets/shop` are original 3D renders made for the fictional demonstration brands. They are not stock photos.
+### Reviews
+Add genuine reviews only, in `src/data/reviews.ts`.
