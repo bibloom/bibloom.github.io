@@ -19,3 +19,8 @@
 .ck { background-image: repeating-linear-gradient(135deg, #f7d6ce 0 1cqw, #fdeae5 1cqw 2cqw); color: #8f1a0c; display: grid; place-items: center; font-weight: 600; text-align: center; }
 .tb { width: 100%; border-collapse: collapse; } .tb td, .tb th { text-align: left; padding: 1.15cqw 1.4cqw; border-top: 1px solid #f0e0d4; font-weight: 400; white-space: nowrap; } .tb th { font-weight: 600; border-top: 0; }
 
+
+/* Laptop: dark lid, then a slim silver base a little wider than the screen. */
+.lap { position: relative; margin-inline: 4%; padding: 1.6% 1.6% 2%; background: #1c0b05; border-radius: 1rem 1rem 0 0; }
+.lap::after { content: ""; position: absolute; top: 100%; left: -5%; right: -5%; height: .85rem; border-radius: 0 0 1rem 1rem; background: linear-gradient(#efe3da, #c9b5a7); }
+@media (max-width: 40rem) { .lap { border-radius: .6rem .6rem 0 0; } .lap::after { height: .5rem; border-radius: 0 0 .5rem .5rem; } }
