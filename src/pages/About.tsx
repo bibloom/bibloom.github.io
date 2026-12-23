@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
-import founder from "../assets/founder.webp";
-import { FinalCta, Split } from "../components/Blocks";
-import { site } from "../data/site";
+import { FinalCta, Portrait } from "../components/Blocks";
 
 const beliefs = [
   { title: "Small things count", text: "Customers may not name the button that is hard to tap, but they feel it. We fix it." },
@@ -12,13 +10,16 @@ const beliefs = [
 export default function About() {
   return (
     <>
-      <Split tall className="h-[27rem] bg-amber sm:h-[36rem] lg:h-auto" panel={
-        <img src={founder} alt={`${site.founderName}, smiling, in a brown suit and matching headwrap`} width={900} height={1200} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_10%]" />
-      }>
-        <h1 className="h1">A store owner's second pair of hands</h1>
-        <p className="lead mt-6 max-w-[31rem] text-soft">I'm {site.founderName}, founder of Bibloom. I build, fix and look after online stores for people who take theirs seriously.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"><Link to="/contact" className="btn btn-orange">Start a Project</Link><Link to="/portfolio" className="link">See my work</Link></div>
-      </Split>
+      <section className="on-dark bg-brown text-white">
+        <div className="wrap grid items-center gap-x-24 gap-y-14 pt-14 pb-20 lg:grid-cols-[1.15fr_.85fr] lg:py-20">
+          <div>
+            <h1 className="h1">A store owner's second pair of hands</h1>
+            <p className="lead mt-7 max-w-[31rem] text-blush">I build, fix and look after online stores for people who take theirs seriously.</p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3"><Link to="/contact" className="btn btn-orange">Start a Project</Link><Link to="/portfolio" className="link">See my work</Link></div>
+          </div>
+          <Portrait eager className="w-full max-w-[29rem] lg:justify-self-end" />
+        </div>
+      </section>
 
       <section className="band"><div className="wrap">
         <p className="max-w-[30ch] font-display text-[clamp(1.75rem,3.6vw,2.9rem)] leading-[1.16] font-semibold tracking-[-.015em] text-brown">An online store is never only a website. It is stock, customers, deadlines and money.</p>
