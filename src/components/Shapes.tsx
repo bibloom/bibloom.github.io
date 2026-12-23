@@ -70,9 +70,9 @@ export const ShareArt = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-/** A rating out of five, drawn as petals. The number beside it carries the meaning. */
-export const FivePetals = ({ className = "", color = "currentColor" }: { className?: string; color?: string }) => (
-  <svg viewBox="0 0 132 30" aria-hidden="true" className={className}>
-    {[0, 1, 2, 3, 4].map((i) => <path key={i} transform={`translate(${10 + i * 26} 29) rotate(18) scale(.056)`} d={PETAL} fill={color} />)}
+/** A rating out of five, drawn as stars. The number beside it carries the meaning for screen readers. */
+export const FiveStars = ({ className = "", color = "currentColor" }: { className?: string; color?: string }) => (
+  <svg viewBox="0 0 136 24" aria-hidden="true" className={className}>
+    {[0, 1, 2, 3, 4].map((i) => <path key={i} transform={`translate(${i * 28} 0)`} fill={color} stroke={color} strokeWidth="1.5" strokeLinejoin="round" d="M12 1.6l3.2 6.6 7.2 1-5.2 5 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.2-5 7.2-1Z" />)}
   </svg>
 );
