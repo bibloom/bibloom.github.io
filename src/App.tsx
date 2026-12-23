@@ -13,6 +13,7 @@ import NotFound from "./pages/NotFound";
 import Portfolio from "./pages/Portfolio";
 import Pricing from "./pages/Pricing";
 import Process from "./pages/Process";
+import Reviews from "./pages/Reviews";
 import ServicePage from "./pages/ServicePage";
 import Services from "./pages/Services";
 
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/portfolio/:slug" element={<CaseStudy />} />
           <Route path="/about" element={<About />} />
+          <Route path="/reviews" element={<Reviews />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/process" element={<Process />} />
           <Route path="/contact" element={<Contact />} />
