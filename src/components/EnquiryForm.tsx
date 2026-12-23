@@ -18,10 +18,10 @@ function validate(d: Enquiry) {
   if (!d.business_name.trim()) e.business_name = "Enter your business name, or a working title.";
   if (d.website.trim() && !/^https?:\/\/[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(cleanUrl(d.website))) e.website = "Enter a web address like yourstore.com, or leave this blank.";
   if (!d.service) e.service = "Choose a service. “Not sure yet” is fine.";
-  if (d.service === AUDIT) { if (!d.website.trim()) e.website = "Enter your store link so we can audit it."; return e; }
+  if (d.service === AUDIT) { if (!d.website.trim()) e.website = "Enter your store link so I can audit it."; return e; }
   if (!d.budget) e.budget = "Choose a budget range.";
   if (!d.timeline) e.timeline = "Choose a timeline.";
-  if (d.description.trim().length < 20) e.description = "Tell us a little more, at least 20 characters.";
+  if (d.description.trim().length < 20) e.description = "Tell me a little more, at least 20 characters.";
   return e;
 }
 
@@ -63,7 +63,7 @@ export function EnquiryForm() {
     <div className="mt-6 grid gap-3 sm:grid-cols-2"><a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="btn btn-orange"><WhatsApp /> Send on WhatsApp</a><a href={mailLink(`Project enquiry: ${d.service}`, text)} className="btn btn-brown"><Mail size={20} aria-hidden="true" /> Send by email</a></div>); };
 
   if (status === "sent") return (
-    <div ref={done} tabIndex={-1} role="status" className="py-8 outline-none"><CircleCheck aria-hidden="true" className="h-14 w-14 text-orange" /><h2 className="h2 mt-5">Enquiry sent</h2><p className="lead mt-4">Thank you. We have your details and will reply by email or WhatsApp with a few questions.</p><button type="button" onClick={() => setStatus("idle")} className="link mt-6">Send another enquiry</button></div>
+    <div ref={done} tabIndex={-1} role="status" className="py-8 outline-none"><CircleCheck aria-hidden="true" className="h-14 w-14 text-orange" /><h2 className="h2 mt-5">Enquiry sent</h2><p className="lead mt-4">Thank you. I have your details and will reply by email or WhatsApp with a few questions.</p><button type="button" onClick={() => setStatus("idle")} className="link mt-6">Send another enquiry</button></div>
   );
   if (status === "ready") return (
     <div ref={done} tabIndex={-1} role="status" className="outline-none"><h2 className="font-display text-[2rem] leading-tight font-bold">Your enquiry is ready. Choose how to send it.</h2><p className="mt-3">It has not been sent yet. WhatsApp or your email app will open with everything filled in, and you press send.</p>{direct()}
@@ -98,7 +98,7 @@ export function EnquiryForm() {
       </div>
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty<input tabIndex={-1} autoComplete="off" name="company_fax" value={trap} onChange={(e) => setTrap(e.target.value)} /></label></div>
       <button type="submit" disabled={status === "sending"} className="btn btn-orange mt-8 w-full disabled:opacity-70 sm:w-auto sm:min-w-64">{status === "sending" ? <><LoaderCircle aria-hidden="true" className="animate-spin" size={20} /> Sending your enquiry</> : channel === "handoff" ? "Review and send" : "Send enquiry"}</button>
-      <p className="mt-4 text-[.98rem] text-soft">{channel === "handoff" ? "Next, you choose WhatsApp or email to send it." : "We use these details only to reply to your enquiry."}</p>
+      <p className="mt-4 text-[.98rem] text-soft">{channel === "handoff" ? "Next, you choose WhatsApp or email to send it." : "I use these details only to reply to your enquiry."}</p>
     </form>
   );
 }

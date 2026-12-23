@@ -46,7 +46,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
-export function FinalCta({ title = "Ready to Build a Better E-commerce Business?", text = "Tell us what you need. We'll recommend the next step.", button = "Start a Project", service }: { title?: string; text?: string; button?: string; service?: string }) {
+export function FinalCta({ title = "Ready to Build a Better E-commerce Business?", text = "Tell me what you need. I'll recommend the next step.", button = "Start a Project", service }: { title?: string; text?: string; button?: string; service?: string }) {
   return (
     <section className="on-orange relative overflow-hidden bg-orange text-ink">
       <Bloom still colors={["#ff6d1c", "#ff7a26"]} className="absolute top-1/2 right-[-14rem] w-[64rem] max-w-none -translate-y-1/2" />

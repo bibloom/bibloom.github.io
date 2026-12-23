@@ -2,11 +2,11 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "../assets/bibloom-logo.webp";
-import { AUDIT, services } from "../data/services";
+import { services } from "../data/services";
 import { site, whatsappLink } from "../data/site";
 import { WhatsApp } from "./Icon";
 
-const links = [["/portfolio", "Portfolio"], ["/about", "About"], ["/process", "Our Process"], ["/contact", "Contact"]] as const;
+const links = [["/portfolio", "Portfolio"], ["/about", "About"], ["/process", "How I Work"], ["/contact", "Contact"]] as const;
 const cls = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center px-3 font-medium underline-offset-8 decoration-2 decoration-orange hover:underline ${isActive ? "underline" : ""}`;
 
 export function Header() {
@@ -36,14 +36,6 @@ export function Header() {
   }, [open]);
 
   return (
-    <>
-    {/* Hidden while the mobile menu is open, so the menu starts right under the header. */}
-    <aside aria-label="Announcement" hidden={open} className="on-orange bg-amber text-ink">
-      <div className="wrap flex min-h-11 flex-wrap items-center justify-center gap-x-8 py-2 text-center text-[.98rem] leading-snug nav:justify-between">
-        <p>Is your store leaking sales? <Link to="/contact" state={{ service: AUDIT }} className="font-bold whitespace-nowrap underline decoration-2 underline-offset-4">Get a free store audit</Link></p>
-        <p>We work on commission too. <Link to="/#start" className="font-bold whitespace-nowrap underline decoration-2 underline-offset-4">You sell, we earn</Link></p>
-      </div>
-    </aside>
     <header className="sticky top-0 z-50 border-b border-line bg-white">
       <div className="wrap flex h-[4.75rem] items-center justify-between gap-6">
         <Link to="/" aria-label={`${site.name} home`} className="shrink-0"><img src={logo} alt={site.name} width={960} height={255} className="h-11 w-auto nav:h-[3.1rem]" /></Link>
@@ -98,6 +90,5 @@ export function Header() {
         </nav>
       </div>
     </header>
-    </>
   );
 }
