@@ -21,6 +21,7 @@ function Card({ r }: { r: Review }) {
       </div>
       <blockquote className={`mt-5 font-display font-medium text-brown ${long ? "text-[1.3rem] leading-[1.42]" : "text-[clamp(1.5rem,2.4vw,1.95rem)] leading-[1.25] font-semibold"}`}>“{r.quote}”</blockquote>
       <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1"><strong className="font-semibold">{r.job ?? "Upwork project"}</strong><span className="text-soft">{r.who.startsWith(r.source) ? r.who : `${r.who}, ${r.source}`}</span>{r.days && <span className="text-soft">Finished in {r.days} days</span>}</p>
+      {r.renamed && <p className="mt-2 text-[.95rem] text-soft">This client knows me by my Fiverr name, shown here as Abibat.</p>}
       {r.original && (
         <details className="mt-2"><summary className="link text-[.98rem]">Translated from {r.original.name}. Read the original</summary><p lang={r.original.lang} className="mt-2 max-w-[62ch] text-soft">“{r.original.text}”</p></details>
       )}
