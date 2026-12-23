@@ -1,18 +1,9 @@
-export const values = [
-  { title: "Store Development", text: "New storefronts planned around your products, your brand and the way people shop on a phone.", to: "/store-development" },
-  { title: "Technical Expertise", text: "Theme code, settings and app problems investigated properly, with the cause explained in plain English.", to: "/shopify-technical-support" },
-  { title: "Conversion-Focused Optimisation", text: "Clearer pages, lighter loading and fewer dead ends between the first visit and the checkout.", to: "/store-optimisation" },
-  { title: "Ongoing E-commerce & Marketing Support", text: "Store updates, social media and email handled by someone who already knows your shop.", to: "/store-management" },
-];
-
-/** "Why store owners choose Bibloom": the worry, then what we do about it. */
-export const worries = [
-  { worry: "What if I pay and nothing happens?", title: "You agree everything first", text: "Scope, price and timeline are confirmed before work begins. After that, you know what is being done and what comes next." },
-  { worry: "I can't have my store go down.", title: "Your live store stays safe", text: "Theme changes are made on a copy. Customers keep shopping, and nothing goes live until you approve it." },
-  { worry: "I don't understand the technical side.", title: "Plain English, always", text: "Tell us what you see. We find the cause of theme errors, missing sections and broken settings, and explain it clearly." },
-  { worry: "A pretty store won't pay my bills.", title: "We think like a business", text: "Your products, delivery and customers come first. Design choices are there to make buying easier." },
-  { worry: "I don't want to manage five freelancers.", title: "Store, social and email together", text: "Build, repairs, graphics, social media and email come from one place, so your offer matches everywhere." },
-  { worry: "What if something is wrong after handover?", title: "Checked before you get it", text: "Menus, products, forms and cart are tested on phone and desktop. You also learn how to edit your store yourself." },
+/** "Why store owners choose Bibloom" on the homepage. Keep it to four, one line each. */
+export const reasons = [
+  { title: "You agree the price first", text: "Scope, cost and timeline are settled before any work starts." },
+  { title: "Your store stays open", text: "We work on a copy. Nothing goes live until you approve it." },
+  { title: "You get plain English", text: "We explain what broke, why it broke and how we fixed it." },
+  { title: "Everything in one place", text: "Store, social media and email, without managing five freelancers." },
 ];
 
 export const processSteps = [
