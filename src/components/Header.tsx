@@ -6,7 +6,7 @@ import { services } from "../data/services";
 import { site, whatsappLink } from "../data/site";
 import { WhatsApp } from "./Icon";
 
-const links = [["/portfolio", "Portfolio"], ["/about", "About"], ["/process", "How I Work"], ["/contact", "Contact"]] as const;
+const links = [["/about", "About"], ["/process", "How I Work"], ["/contact", "Contact"]] as const;
 const cls = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center px-3 font-medium underline-offset-8 decoration-2 decoration-orange hover:underline ${isActive ? "underline" : ""}`;
 
 export function Header() {
@@ -43,6 +43,7 @@ export function Header() {
         <nav aria-label="Main" className="hidden nav:block">
           <ul className="flex items-center gap-1">
             <li><NavLink to="/" end className={cls}>Home</NavLink></li>
+            <li><NavLink to="/portfolio" className={cls}>Portfolio</NavLink></li>
             <li ref={box}>
               <button ref={trigger} type="button" aria-expanded={drop} aria-controls="services-menu" onClick={() => setDrop(!drop)} className={`${cls({ isActive: inServices })} gap-1.5`}>
                 Services <ChevronDown aria-hidden="true" size={18} className={`transition-transform ${drop ? "rotate-180" : ""}`} />
@@ -72,6 +73,7 @@ export function Header() {
         <nav aria-label="Mobile" className="wrap flex min-h-full flex-col py-5">
           <ul className="font-display text-[1.65rem] font-bold">
             <li className="border-b border-white/20"><Link to="/" className="flex min-h-16 items-center">Home</Link></li>
+            <li className="border-b border-white/20"><Link to="/portfolio" className="flex min-h-16 items-center">Portfolio</Link></li>
             <li className="border-b border-white/20">
               <details>
                 <summary className="flex min-h-16 items-center justify-between">Services <ChevronDown aria-hidden="true" /></summary>

@@ -5,7 +5,7 @@ import founder from "../assets/founder.webp";
 import type { Project } from "../data/portfolio";
 import { site, whatsappLink } from "../data/site";
 import { Bloom } from "./Shapes";
-import { Shot, SocialWall } from "./Work";
+import { DevicePair, Shot, SocialWall } from "./Work";
 
 /** Text on the left, one block of colour on the right that runs to the edge of the screen. */
 export function Split({ children, panel, className = "bg-orange", tall }: { children: ReactNode; panel: ReactNode; className?: string; tall?: boolean }) {
@@ -59,6 +59,33 @@ export function FinalCta({ title = "Ready to Build a Better E-commerce Business?
           </div></div>
       </div>
     </section>
+  );
+}
+
+/** One project, shown large: the work itself on one side, what it is on the other. */
+const tones = [
+  { panel: "on-orange bg-amber text-ink", soft: "", btn: "btn-brown" },
+  { panel: "on-dark bg-brown text-white", soft: "text-blush", btn: "btn-orange" },
+  { panel: "bg-[#ffe9d2] text-ink", soft: "text-soft", btn: "btn-orange" },
+  { panel: "on-orange bg-orange text-ink", soft: "", btn: "btn-brown" },
+];
+export function Feature({ p, i, heading: H = "h3" }: { p: Project; i: number; heading?: "h2" | "h3" }) {
+  const t = tones[i % tones.length], flip = i % 2 === 1;
+  return (
+    <article className={`${flip ? "leaf-flip" : "leaf"} grid items-center gap-x-14 gap-y-10 px-7 py-14 sm:px-12 lg:min-h-[36rem] lg:px-20 lg:py-20 ${flip ? "lg:grid-cols-[.8fr_1.2fr]" : "lg:grid-cols-[1.2fr_.8fr]"} ${t.panel}`} style={{ ["--leaf" as string]: "clamp(3.5rem,9vw,9rem)" }}>
+      <div className={flip ? "lg:order-2" : ""}>
+        {p.cover && p.phone ? <DevicePair desktop={p.cover} phone={p.phone} name={p.title} /> : <SocialWall count={3} />}
+      </div>
+      <div>
+        <H className="h1 text-[clamp(2.3rem,4vw,3.6rem)]!">{p.title}</H>
+        <p className="mt-3 font-semibold">{p.industry}, {p.projectType.replace(/^(Online|Social)/, (w) => w.toLowerCase())}</p>
+        <p className={`lead mt-5 max-w-[26rem] ${t.soft}`}>{p.summary}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <Link to={`/portfolio/${p.slug}`} className={`btn ${t.btn}`}>View Project<span className="sr-only">: {p.title}</span></Link>
+          {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className={`link ${t.btn === "btn-brown" ? "decoration-ink!" : ""}`}>Visit the store<span className="sr-only">: {p.title}</span></a>}
+        </div>
+      </div>
+    </article>
   );
 }
 

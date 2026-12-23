@@ -17,9 +17,9 @@ export const SocialWall = ({ count = 4, className = "" }: { count?: 2 | 3 | 4; c
 );
 
 /** A laptop with a phone standing in front of it, both showing the same live store. */
-export const DevicePair = ({ desktop, phone, name, className = "" }: { desktop: string; phone: string; name: string; className?: string }) => (
+export const DevicePair = ({ desktop, phone, name, eager, className = "" }: { desktop: string; phone: string; name: string; eager?: boolean; className?: string }) => (
   <div className={`relative pb-[7%] ${className}`}>
-    <div className="lap"><Shot n={desktop} alt={`${name} homepage on a laptop`} eager className="aspect-[1374/868] w-full" /></div>
-    <Phone className="absolute! right-[1%] bottom-0 w-[23%]"><Shot n={phone} alt={`${name} on a phone`} eager /></Phone>
+    <div className="lap"><Shot n={desktop} alt={`${name} homepage on a laptop`} eager={eager} className="aspect-[1374/868] w-full" /></div>
+    <Phone className="absolute! right-[1%] bottom-0 w-[23%]"><Shot n={phone} alt={`${name} on a phone`} eager={eager} /></Phone>
   </div>
 );
