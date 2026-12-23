@@ -4,7 +4,7 @@ import { services } from "../data/services";
 import { mailLink, site, whatsappLink } from "../data/site";
 
 const quick = [["/", "Home"], ["/services", "Shopify Services"], ["/portfolio", "Portfolio"], ["/about", "About Bibloom"], ["/process", "Our Process"], ["/contact", "Start a Project"]];
-const a = "inline-flex min-h-10 items-center underline-offset-4 decoration-orange decoration-2 hover:underline";
+const a = "inline-block py-2 leading-snug underline-offset-4 decoration-orange decoration-2 hover:underline";
 
 export function Footer() {
   const half = Math.ceil(services.length / 2);
@@ -18,7 +18,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer"><h2 className="h3 mb-2">Explore</h2><ul>{quick.map(([to, l]) => <li key={to}><Link to={to} className={a}>{l}</Link></li>)}</ul></nav>
         <nav aria-label="Services"><h2 className="h3 mb-2">Services</h2>
-          <div className="grid gap-x-8 sm:grid-cols-2">{[services.slice(0, half), services.slice(half)].map((g, i) => <ul key={i}>{g.map((s) => <li key={s.path}><Link to={s.path} className={a}>{s.name}</Link></li>)}</ul>)}</div>
+          <div className="grid items-start gap-x-8 sm:grid-cols-2">{[services.slice(0, half), services.slice(half)].map((g, i) => <ul key={i}>{g.map((s) => <li key={s.path}><Link to={s.path} className={a}>{s.name}</Link></li>)}</ul>)}</div>
         </nav>
         <div><h2 className="h3 mb-2">Contact</h2>
           <ul>

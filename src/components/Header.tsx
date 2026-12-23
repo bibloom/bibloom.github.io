@@ -7,7 +7,7 @@ import { site, whatsappLink } from "../data/site";
 import { WhatsApp } from "./Icon";
 
 const links = [["/portfolio", "Portfolio"], ["/about", "About"], ["/process", "Our Process"], ["/contact", "Contact"]] as const;
-const cls = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center px-3 font-semibold underline-offset-8 decoration-2 decoration-orange hover:underline ${isActive ? "underline" : ""}`;
+const cls = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center px-3 font-medium underline-offset-8 decoration-2 decoration-orange hover:underline ${isActive ? "underline" : ""}`;
 
 export function Header() {
   const [drop, setDrop] = useState(false);
@@ -48,14 +48,10 @@ export function Header() {
                 Services <ChevronDown aria-hidden="true" size={18} className={`transition-transform ${drop ? "rotate-180" : ""}`} />
               </button>
               <div id="services-menu" hidden={!drop} className="absolute inset-x-0 top-full border-b border-line bg-white shadow-[0_24px_40px_-20px_rgb(42_14_5/.35)]">
-                <div className="wrap grid grid-cols-[1fr_3fr] gap-10 py-9">
-                  <div className="on-dark leaf relative bg-brown p-7 text-white" style={{ ["--leaf" as string]: "2.5rem" }}>
-                    <p className="h3">Not sure which one you need?</p>
-                    <p className="mt-2 text-[.98rem] text-blush">Start from the problem and we will point you to the right service.</p>
-                    <Link to="/services" className="link mt-4 text-white">See all services</Link>
-                  </div>
-                  <ul className="grid grid-cols-3 gap-x-6">
-                    {services.map((s) => <li key={s.path} className="border-t border-line"><Link to={s.path} aria-current={pathname === s.path ? "page" : undefined} className="flex min-h-14 items-center py-2 font-display text-[1.08rem] leading-tight font-semibold decoration-orange decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline">{s.name}</Link></li>)}
+                <div className="wrap py-9">
+                  <ul className="grid grid-cols-3 gap-x-10">
+                    {services.map((s) => <li key={s.path}><Link to={s.path} aria-current={pathname === s.path ? "page" : undefined} className="flex min-h-12 items-center py-2 leading-tight font-medium decoration-orange decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline">{s.name}</Link></li>)}
+                    <li><Link to="/services" className="link min-h-12!">See all services</Link></li>
                   </ul>
                 </div>
               </div>
@@ -65,7 +61,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link to="/contact" className="btn btn-orange hidden min-h-12! px-5! sm:inline-flex">Start a Project</Link>
+          <Link to="/contact" className="btn btn-brown hidden min-h-11! px-5! text-base! sm:inline-flex">Start a Project</Link>
           <button ref={burger} type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="grid h-12 w-12 place-items-center nav:hidden">
             {open ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}<span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           </button>
