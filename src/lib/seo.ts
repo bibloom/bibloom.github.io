@@ -13,6 +13,7 @@ export const routes: Record<string, Meta> = {
   "/portfolio": { title: t("Portfolio"), description: "Online stores and social media accounts by Abibat Jimoh of Bibloom: Belle Distinguée, Bookishly, Preserve Beauty, Studio Raton and more." },
   ...Object.fromEntries(projects.map((p) => [`/portfolio/${p.slug}`, { title: t(`${p.title}: ${p.projectType}`), description: p.summary }])),
   "/about": { title: t("About"), description: "Meet Abibat Jimoh, founder of Bibloom. She builds, fixes and looks after Shopify stores for growing businesses." },
+  "/reviews": { title: t("Client Reviews"), description: "Reviews of Abibat Jimoh of Bibloom from Fiverr and Upwork clients: websites, Shopify repairs, consultations and social media work." },
   "/pricing": { title: t("Pricing"), description: "Starting prices for Shopify store setup, redesigns, fixes, SEO, social media and email marketing by Abibat Jimoh of Bibloom. Free store audit." },
   "/process": { title: t("How I Work"), description: "How a Bibloom project works, from first conversation and store review to design, testing, delivery and ongoing support." },
   "/contact": { title: t("Contact & Start a Project"), description: "Tell Bibloom about your Shopify store or e-commerce project by enquiry form, WhatsApp or email." },
