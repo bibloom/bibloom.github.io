@@ -6,8 +6,8 @@ import { services } from "../data/services";
 import { site, whatsappLink } from "../data/site";
 import { WhatsApp } from "./Icon";
 
-const links = [["/about", "About"], ["/process", "How I Work"], ["/contact", "Contact"]] as const;
-const cls = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center px-3 font-medium underline-offset-8 decoration-2 decoration-orange hover:underline ${isActive ? "underline" : ""}`;
+const links = [["/pricing", "Pricing"], ["/about", "About"], ["/process", "How I Work"], ["/contact", "Contact"]] as const;
+const cls = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center whitespace-nowrap px-3 font-medium underline-offset-8 decoration-2 decoration-orange hover:underline ${isActive ? "underline" : ""}`;
 
 export function Header() {
   const [drop, setDrop] = useState(false);
@@ -30,7 +30,7 @@ export function Header() {
   }, []);
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
-    const mq = window.matchMedia("(min-width: 66rem)"); const close = () => mq.matches && setOpen(false);
+    const mq = window.matchMedia("(min-width: 72rem)"); const close = () => mq.matches && setOpen(false);
     mq.addEventListener("change", close);
     return () => { document.documentElement.style.overflow = ""; mq.removeEventListener("change", close); };
   }, [open]);
@@ -62,7 +62,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link to="/contact" className="btn btn-brown hidden min-h-11! px-5! text-base! sm:inline-flex">Start a Project</Link>
+          <Link to="/contact" className="btn btn-brown hidden whitespace-nowrap min-h-11! px-5! text-base! sm:inline-flex">Start a Project</Link>
           <button ref={burger} type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="grid h-12 w-12 place-items-center nav:hidden">
             {open ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}<span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           </button>

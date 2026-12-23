@@ -3,7 +3,7 @@ import logo from "../assets/bibloom-logo.webp";
 import { services } from "../data/services";
 import { mailLink, site, whatsappLink } from "../data/site";
 
-const quick = [["/", "Home"], ["/portfolio", "Portfolio"], ["/services", "Shopify Services"], ["/about", "About"], ["/process", "How I Work"], ["/contact", "Start a Project"]];
+const quick = [["/", "Home"], ["/portfolio", "Portfolio"], ["/services", "Shopify Services"], ["/pricing", "Pricing"], ["/about", "About"], ["/process", "How I Work"], ["/contact", "Start a Project"]];
 const a = "inline-block py-2 leading-snug underline-offset-4 decoration-orange decoration-2 hover:underline";
 
 export function Footer() {
