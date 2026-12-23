@@ -7,10 +7,10 @@ const t = (s: string) => `${s} | ${site.name}`;
 
 /** Titles and descriptions for every route. Also used to prerender pages and build the sitemap. */
 export const routes: Record<string, Meta> = {
-  "/": { title: `${site.name} | Shopify Portfolio of ${site.founderName}`, description: "The portfolio of Abibat Jimoh, founder of Bibloom: Shopify stores, redesigns and social media for fashion and beauty brands, with services and a free store audit." },
+  "/": { title: `${site.name} | Shopify Portfolio of ${site.founderName}`, description: "The portfolio of Abibat Jimoh, founder of Bibloom: Shopify stores, redesigns and social media for fashion, beauty and gift brands, with services and a free store audit." },
   "/services": { title: t("Shopify & E-commerce Services"), description: "Every Bibloom service in one place: store development, redesign, technical support, optimisation, catalogue, SEO, automation, creative, social and email." },
   ...Object.fromEntries(services.map((s) => [s.path, { title: t(s.metaTitle), description: s.metaDescription }])),
-  "/portfolio": { title: t("Portfolio"), description: "Online stores and social media accounts by Abibat Jimoh of Bibloom: Belle Distinguée, Preserve Beauty, Beauty By Tmy and more." },
+  "/portfolio": { title: t("Portfolio"), description: "Online stores and social media accounts by Abibat Jimoh of Bibloom: Belle Distinguée, Bookishly, Preserve Beauty, Studio Raton and more." },
   ...Object.fromEntries(projects.map((p) => [`/portfolio/${p.slug}`, { title: t(`${p.title}: ${p.projectType}`), description: p.summary }])),
   "/about": { title: t("About"), description: "Meet Abibat Jimoh, founder of Bibloom. She builds, fixes and looks after Shopify stores for growing businesses." },
   "/process": { title: t("How I Work"), description: "How a Bibloom project works, from first conversation and store review to design, testing, delivery and ongoing support." },
