@@ -1,8 +1,9 @@
 import { Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import founder from "../assets/founder.webp";
 import type { Project } from "../data/portfolio";
-import { whatsappLink } from "../data/site";
+import { site, whatsappLink } from "../data/site";
 import { Shot, SocialWall } from "./Work";
 
 /** Text on the left, one block of colour on the right that runs to the edge of the screen. */
@@ -14,6 +15,18 @@ export function Split({ children, panel, className = "bg-orange", tall }: { chil
     </section>
   );
 }
+
+/** The founder's portrait in one clean frame, with her name set underneath like a gallery label. */
+export const Portrait = ({ eager, className = "" }: { eager?: boolean; className?: string }) => (
+  <figure className={className}>
+    <div className="leaf aspect-[4/5]" style={{ ["--leaf" as string]: "clamp(4rem,9vw,7.5rem)" }}>
+      <img src={founder} alt={`${site.founderName}, smiling, in a brown suit and matching headwrap`} width={900} height={1200} loading={eager ? "eager" : "lazy"} className="h-full w-full object-cover object-[50%_20%]" />
+    </div>
+    <figcaption className="mt-6 flex items-baseline justify-between gap-4">
+      <span className="font-display text-[1.5rem] leading-tight font-semibold">{site.founderName}</span><span className="text-blush">Founder of Bibloom</span>
+    </figcaption>
+  </figure>
+);
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
