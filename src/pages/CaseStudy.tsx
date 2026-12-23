@@ -36,7 +36,7 @@ export default function CaseStudy() {
         {p.outcome && <section className="bg-paper"><div className="wrap grid gap-x-16 gap-y-4 py-14 lg:grid-cols-[.75fr_1.25fr]"><h2 className="h2">Outcome</h2><p className="lead max-w-[60ch]">{p.outcome}</p></div></section>}
       </article>
       <nav aria-label="Next project" className="border-y border-line"><Link to={`/portfolio/${next.slug}`} className="group wrap flex flex-wrap items-baseline justify-between gap-4 py-12"><span className="text-soft">Next project</span><span className="h2 decoration-orange decoration-2 underline-offset-8 group-hover:underline">{next.title}</span></Link></nav>
-      <FinalCta title={p.url ? "Want a store like this?" : "Want your pages to look like this?"} text={p.url ? "Tell us about your products and what you would like to change. We'll recommend the next step." : "Tell us about your brand and send your social links. We'll recommend the next step."} button="Get My Store Blooming" />
+      <FinalCta title={p.url ? "Want a store like this?" : "Want your pages to look like this?"} text={p.url ? "Tell me about your products and what you would like to change. I'll recommend the next step." : "Tell me about your brand and send your social links. I'll recommend the next step."} button="Get My Store Blooming" />
     </>
   );
 }

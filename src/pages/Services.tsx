@@ -45,9 +45,9 @@ export default function Services() {
           </ul>
         </div>
       </section>
-      <section className="band"><div className="wrap"><Intro title="Shops we can support" /><ul className="mt-10 grid gap-x-12 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">{industries.map((x) => <li key={x.name}><h3 className="font-display text-[1.15rem] leading-tight font-semibold">{x.name}</h3><p className="mt-1 text-soft">{x.note}</p></li>)}</ul></div></section>
+      <section className="band"><div className="wrap"><Intro title="Shops I can support" /><ul className="mt-10 grid gap-x-12 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">{industries.map((x) => <li key={x.name}><h3 className="font-display text-[1.15rem] leading-tight font-semibold">{x.name}</h3><p className="mt-1 text-soft">{x.note}</p></li>)}</ul></div></section>
       <section id="faq" className="band bg-paper"><div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[.7fr_1.3fr]"><h2 className="h2">Questions store owners ask first</h2><Faq items={faqs} /></div></section>
-      <FinalCta title="Need more than one?" text="Send us your whole list. We'll suggest an order that makes sense and a scope to match." />
+      <FinalCta title="Need more than one?" text="Send me your whole list. I'll suggest an order that makes sense and a scope to match." />
     </>
   );
 }

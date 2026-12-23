@@ -2,10 +2,10 @@ import { Corner, Faq, FinalCta } from "../components/Blocks";
 import { processSteps } from "../data/content";
 
 const faqs = [
-  { q: "How long does a project take?", a: "It depends on the scope. A single repair is very different from a full store build. You receive a timeline with the scope, before you commit, and we tell you early if something will affect it." },
-  { q: "How do payments work?", a: "The price and payment terms are agreed in writing with the scope. We also work on commission, for an agreed share of sales. Nothing is started until you have approved the terms." },
-  { q: "What if I change my mind part-way through?", a: "Small changes are normal, which is why we show work early. If a change adds significant time, we tell you what it means for the cost and date before going ahead." },
-  { q: "What access do you need to my store?", a: "Only what the work requires, through Shopify's collaborator access. You approve it and can remove it when the work is done. We never ask for your password." },
+  { q: "How long does a project take?", a: "It depends on the scope. A single repair is very different from a full store build. You receive a timeline with the scope, before you commit, and I tell you early if something will affect it." },
+  { q: "How do payments work?", a: "The price and payment terms are agreed in writing with the scope. I also work on commission, for an agreed share of sales. Nothing is started until you have approved the terms." },
+  { q: "What if I change my mind part-way through?", a: "Small changes are normal, which is why I show work early. If a change adds significant time, I tell you what it means for the cost and date before going ahead." },
+  { q: "What access do you need to my store?", a: "Only what the work requires, through Shopify's collaborator access. You approve it and can remove it when the work is done. I never ask for your password." },
 ];
 export default function Process() {
   return (

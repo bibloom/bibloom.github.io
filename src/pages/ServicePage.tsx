@@ -20,11 +20,11 @@ const visuals: Record<Service["visual"], [ReactNode, ReactNode, string]> = {
   redesign: [<Wide><Shot n="belle-home" alt="Belle Distinguée homepage" eager /></Wide>, <Page n="belle-product" alt="Belle Distinguée product page" />, "A product page from Belle Distinguée."],
   editor: [<Fit><EditorMock /></Fit>, null, ""],
   speed: [<Fit><SpeedMock /></Fit>, null, ""],
-  catalogue: [<Fit><CatalogueMock /></Fit>, <Page n="tmy-collection" alt="Beauty By Tmy category page with colour filters" />, "Search, colour filters and sorting on Beauty By Tmy, a store built by our founder."],
+  catalogue: [<Fit><CatalogueMock /></Fit>, <Page n="tmy-collection" alt="Beauty By Tmy category page with colour filters" />, "Search, colour filters and sorting on Beauty By Tmy, a store I built."],
   search: [<Fit><SearchMock /></Fit>, null, ""],
   flow: [<Fit><FlowMock /></Fit>, <EmailMock />, "Example emails that a workflow like this could send."],
   calendar: [<Fit><CalendarMock /></Fit>, null, ""],
-  banners: [<Wide><Shot n="preserve-home" alt="Preserve Beauty homepage banner" eager /></Wide>, <Page n="tmy-home" alt="Beauty By Tmy homepage" />, "The opening banner on Beauty By Tmy, another store built by our founder."],
+  banners: [<Wide><Shot n="preserve-home" alt="Preserve Beauty homepage banner" eager /></Wide>, <Page n="tmy-home" alt="Beauty By Tmy homepage" />, "The opening banner on Beauty By Tmy, another store I built."],
   social: [<SocialWall count={2} className="absolute top-[14%] left-1/2 w-[72%] -translate-x-1/2" />, null, ""],
   email: [<Fit><EmailMock /></Fit>, <FlowMock />, "An example cart reminder workflow, from trigger to follow-up."],
 };
@@ -116,7 +116,7 @@ export default function ServicePage({ path }: { path: string }) {
 
       {s.note && <section className="bg-paper"><div className="wrap grid gap-x-16 gap-y-4 py-14 lg:grid-cols-[.75fr_1.25fr]"><h2 className="font-display text-[1.85rem] leading-[1.08] font-bold">{s.note.title}</h2><p className="lead max-w-[60ch]">{s.note.text}</p></div></section>}
 
-      {cases.length > 0 && <section className="band"><div className="wrap"><h2 className="h2">{s.path === "/social-media-marketing" ? "Accounts we have worked on" : "Work by our founder"}</h2>
+      {cases.length > 0 && <section className="band"><div className="wrap"><h2 className="h2">{s.path === "/social-media-marketing" ? "Accounts I have worked on" : "More of my work"}</h2>
         <div className={`mt-11 grid gap-x-8 gap-y-12 ${cases.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}>{cases.map((p) => <ProjectCard key={p.slug} p={p} />)}</div></div></section>}
 
       <section className="band border-t border-line"><div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[.7fr_1.3fr]">

@@ -10,7 +10,7 @@ import { site, whatsappLink } from "../data/site";
 
 /** Counted from real records: Upwork job history, the service list and the process. */
 const facts: [number, string][] = [
-  [completedJobs, "jobs completed by our founder on Upwork"],
+  [completedJobs, "jobs completed on Upwork"],
   [Object.keys(offers).length, "services, from store design to email"],
   [processSteps.length, "clear stages, with the price agreed first"],
 ];
@@ -24,13 +24,13 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div className="wrap relative grid items-center gap-x-14 gap-y-24 pt-12 pb-24 lg:min-h-[min(44rem,calc(100svh-7.5rem))] lg:grid-cols-[1fr_1.12fr] lg:py-16">
+        <div className="wrap relative grid items-center gap-x-14 gap-y-24 pt-12 pb-24 lg:min-h-[min(44rem,calc(100svh-4.75rem))] lg:grid-cols-[1fr_1.12fr] lg:py-16">
           <div>
             <h1 className="h1 hero-title">Your Store Should Be Selling. <span className="block whitespace-nowrap">Let's Make It <span className="text-orange">Blo<span className="relative">o<Sprig className="absolute bottom-[78%] left-[24%] w-[.92em]" /></span>m</span>.</span></h1>
-            <p className="lead mt-6 max-w-[26rem] text-soft">We design, fix and market Shopify stores that shoppers trust.</p>
+            <p className="lead mt-6 max-w-[28rem] text-soft">I'm Abibat. I design, fix and market Shopify stores that shoppers trust.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link to="/contact" className="btn btn-orange">Get My Store Blooming</Link>
-              <Link to="/services" className="link">See What We Do</Link>
+              <Link to="/services" className="link">See What I Do</Link>
             </div>
           </div>
           <div className="relative">
@@ -62,11 +62,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Two ways in: the same offers as the announcement bar */}
+      {/* Two easy ways to start */}
       <section id="start" className="on-orange bg-amber text-ink">
         <div className="wrap band grid gap-x-20 gap-y-16 lg:grid-cols-2">
-          <div className="flex flex-col items-start"><h2 className="h1">We'll find the leaks. Free.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">Send us your store link. We'll check it and tell you what to fix first.</p><Link to="/contact" state={{ service: AUDIT }} className="btn btn-brown mt-auto">Get My Free Audit</Link></div>
-          <div className="flex flex-col items-start"><h2 className="h1">You sell.<br />We earn.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">We work on commission too. Agree a share of sales with us instead of a fixed price, all in writing before we start.</p><Link to="/contact" state={{ service: COMMISSION }} className="btn btn-brown mt-auto">Ask About Commission</Link></div>
+          <div className="flex flex-col items-start"><h2 className="h1">I'll find the leaks. Free.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">Send me your store link. I'll check it and tell you what to fix first.</p><Link to="/contact" state={{ service: AUDIT }} className="btn btn-brown mt-auto">Get My Free Audit</Link></div>
+          <div className="flex flex-col items-start"><h2 className="h1">You sell.<br />I earn.</h2><p className="lead mt-6 mb-8 max-w-[28rem]">I work on commission too. Pay me an agreed share of sales instead of a fixed price, all in writing before I start.</p><Link to="/contact" state={{ service: COMMISSION }} className="btn btn-brown mt-auto">Ask About Commission</Link></div>
         </div>
       </section>
 
