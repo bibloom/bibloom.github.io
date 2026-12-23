@@ -2,18 +2,12 @@ import { Link } from "react-router-dom";
 import { Feature, FinalCta, Portrait } from "../components/Blocks";
 import { AuditArt, Bloom, FiveStars, Plant, ShareArt, Sprig } from "../components/Shapes";
 import { DevicePair } from "../components/Work";
-import { processSteps, reasons } from "../data/content";
+import { reasons } from "../data/content";
 import { projectBySlug } from "../data/portfolio";
-import { completedJobs, reviews } from "../data/reviews";
-import { AUDIT, COMMISSION, offers } from "../data/services";
-import { site, whatsappLink } from "../data/site";
+import { record, reviews } from "../data/reviews";
+import { AUDIT, COMMISSION } from "../data/services";
+import { whatsappLink } from "../data/site";
 
-/** Counted from real records: Upwork job history, the service list and the process. */
-const facts: [number, string][] = [
-  [completedJobs, "jobs completed on Upwork"],
-  [Object.keys(offers).length, "services, from store design to email"],
-  [processSteps.length, "clear stages, with the price agreed first"],
-];
 const serviceGroups = [
   ["Build", "New stores, redesigns, theme changes and fixes."],
   ["Run", "Products, apps, automation and weekly upkeep."],
@@ -51,7 +45,7 @@ export default function Home() {
 
       <section aria-label="Track record" className="wrap pt-20 pb-20 lg:pt-28 lg:pb-28">
         <ul className="grid gap-x-16 gap-y-8 md:grid-cols-3">
-          {facts.map(([n, t]) => <li key={t}><strong className="block font-display text-[3.25rem] leading-none font-bold text-brown">{n}</strong><span className="mt-2 block max-w-[30ch] leading-snug text-balance text-soft">{t}</span></li>)}
+          {record.map(([n, t]) => <li key={t}><strong className="block font-display text-[3.25rem] leading-none font-bold text-brown">{n}</strong><span className="mt-2 block max-w-[30ch] leading-snug text-balance text-soft">{t}</span></li>)}
         </ul>
       </section>
 
@@ -110,8 +104,8 @@ export default function Home() {
           <Bloom still className="absolute top-[13.5rem] left-[clamp(1.6rem,6vw,3.4rem)] hidden w-60 -translate-x-1/2 lg:top-[5.5rem] lg:left-1/2 lg:block" />
           <Sprig className="absolute top-[19.65rem] left-[clamp(1.6rem,6vw,3.4rem)] w-10 -translate-x-[34%] lg:hidden" />
           <div className="grid gap-y-10 lg:grid-cols-2 lg:gap-x-28 lg:gap-y-0">
-            <div className="lg:pt-4"><h2 className="h1 max-w-[9ch]">What clients say</h2><a href={site.upwork} target="_blank" rel="noopener noreferrer" className="link mt-6">Check them on Upwork</a></div>
-            {reviews.map((r, i) => {
+            <div className="lg:pt-4"><h2 className="h1 max-w-[9ch]">What clients say</h2><Link to="/reviews" className="link mt-6">Read all reviews</Link></div>
+            {reviews.slice(0, 3).map((r, i) => {
               const right = i % 2 === 0;
               return (
                 <figure key={r.quote} className={`review relative ml-10 flex flex-col justify-between gap-8 px-8 py-10 sm:ml-16 sm:px-12 sm:py-12 lg:ml-0 lg:min-h-[19rem] ${["bg-amber text-ink lg:mt-44", "bg-brown text-white lg:-mt-16 lg:self-start", "bg-orange text-ink lg:mt-20"][i % 3]} ${right ? "leaf-r" : "leaf-r lg:leaf-l"}`}>

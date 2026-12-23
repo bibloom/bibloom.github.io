@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import { FinalCta, Portrait, ProjectCard } from "../components/Blocks";
 import { FiveStars, Sprig } from "../components/Shapes";
-import { projectBySlug, projects } from "../data/portfolio";
-import { completedJobs, reviews } from "../data/reviews";
-import { offers } from "../data/services";
+import { projectBySlug } from "../data/portfolio";
+import { record, reviews } from "../data/reviews";
 import { site } from "../data/site";
 
 const beliefs = [
@@ -11,12 +10,6 @@ const beliefs = [
   { title: "Business first", text: "The right answer depends on your stock, margins and time. Sometimes it is to leave something alone." },
   { title: "No chasing", text: "You always know what is happening, in plain English." },
   { title: "Tested before handover", text: "Work is checked on desktop and mobile, and known limits are written down." },
-];
-/** Counted from the site's own records. */
-const facts: [number, string][] = [
-  [completedJobs, "jobs completed on Upwork"],
-  [projects.filter((p) => p.url).length, "live stores in my portfolio"],
-  [Object.keys(offers).length, "services, from design to email"],
 ];
 const picks = ["belle-distinguee", "bookishly", "studio-raton"].map((s) => projectBySlug(s)!);
 const quote = reviews.find((r) => r.quote.includes(site.founderName.split(" ")[0])) ?? reviews[0];
@@ -35,7 +28,7 @@ export default function About() {
         </div>
         <div className="wrap relative z-[1] pb-14 lg:pb-16">
           <ul className="grid gap-x-12 gap-y-6 border-t border-white/20 pt-9 sm:grid-cols-3">
-            {facts.map(([n, t]) => <li key={t} className="flex items-baseline gap-4"><strong className="font-display text-[2.6rem] leading-none font-semibold">{n}</strong><span className="leading-snug text-blush">{t}</span></li>)}
+            {record.map(([n, t]) => <li key={t} className="flex items-baseline gap-4"><strong className="font-display text-[2.4rem] leading-none font-semibold whitespace-nowrap">{n}</strong><span className="leading-snug text-blush">{t}</span></li>)}
           </ul>
         </div>
       </section>
