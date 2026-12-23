@@ -97,7 +97,7 @@ export function ProjectCard({ p, heading: H = "h3", brief }: { p: Project; headi
       </div>
       <H className="mt-5 font-display text-[1.5rem] leading-tight font-semibold"><Link to={`/portfolio/${p.slug}`} className="decoration-orange decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">{p.title}</Link></H>
       <p className="mt-1 text-soft">{p.industry}, {p.projectType.replace(/^(Online|Social)/, (w) => w.toLowerCase())}</p>
-      {!brief && p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="link relative z-[1]">Visit {p.url.replace("https://", "")}</a>}
+      {!brief && p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="link relative z-[1]">Visit {p.url.replace(/^https:\/\/(www\.)?/, "")}</a>}
     </article>
   );
 }
