@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FinalCta, Portrait, ProjectCard } from "../components/Blocks";
-import { AuditArt, Bloom, FivePetals, Plant, ShareArt, Sprig } from "../components/Shapes";
+import { AuditArt, Bloom, FiveStars, Plant, ShareArt, Sprig } from "../components/Shapes";
 import { DevicePair } from "../components/Work";
 import { processSteps, reasons } from "../data/content";
 import { projects } from "../data/portfolio";
@@ -116,7 +116,7 @@ export default function Home() {
                   <svg viewBox="0 0 60 60" aria-hidden="true" className={`absolute bottom-0 left-0 w-[clamp(2.3rem,9vw,3.5rem)] -translate-x-[97%] translate-y-[58%] ${right ? "" : "lg:right-0 lg:left-auto lg:translate-x-[97%] lg:-scale-x-100"}`}><path d="M2 58C10 34 30 26 59 25" fill="none" stroke="var(--color-brown)" strokeWidth="7" /></svg>
                   <blockquote className="font-display text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.24] font-semibold text-balance">“{r.quote}”</blockquote>
                   <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    {r.score && <><FivePetals className="h-7" color={i % 3 === 1 ? "var(--color-amber)" : "var(--color-brown)"} /><span className="font-semibold">{r.score.toFixed(1)}<span className="sr-only"> out of 5</span></span></>}
+                    {r.score && <><FiveStars className="h-6" color={i % 3 === 1 ? "var(--color-amber)" : "var(--color-brown)"} /><span className="font-semibold">{r.score.toFixed(1)}<span className="sr-only"> out of 5</span></span></>}
                     <span className={i % 3 === 1 ? "text-blush" : ""}>{r.job ? `${r.job}, ${r.date}` : r.who}</span>
                   </figcaption>
                 </figure>
