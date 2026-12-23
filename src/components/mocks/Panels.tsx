@@ -1,57 +1,19 @@
-import { Check, ChevronsLeftRight, Clock, Mail, Play, Search, ShoppingCart, TriangleAlert, UserRound } from "lucide-react";
+import { Check, Clock, Mail, Search, ShoppingCart, TriangleAlert, UserRound } from "lucide-react";
 import { useState } from "react";
 import { shop } from "./brands";
-import { Mock, StoreHome } from "./Storefront";
-
-/* ---------- Redesign: old and new storefront with a draggable divider ---------- */
-function OldStore() {
-  return (
-    <Mock label="Demonstration of a crowded, inconsistent skincare homepage before redesign.">
-      <div className="old">
-        <div style={{ background: "#d61f69", color: "#ff0", textAlign: "center", fontSize: "1.3cqw", padding: ".5cqw", fontWeight: 700 }}>*** SALE *** SALE *** CODE GLOW10 *** FREE GIFT ***</div>
-        <div style={{ background: "#7a5fa3", color: "#fff", textAlign: "center", fontSize: "1.1cqw", padding: ".5cqw" }}>Follow us! Join our group! New arrivals every Friday!!</div>
-        <div style={{ textAlign: "center", padding: "1cqw" }}><b style={{ fontFamily: "'Times New Roman',serif", fontSize: "3.6cqw", color: "#7a5fa3" }}>MIREFA <i style={{ fontSize: "1.6cqw" }}>skin care store</i></b></div>
-        <div style={{ borderBlock: "1px solid #bbb", padding: ".7cqw 1cqw", fontSize: "1.02cqw", display: "flex", flexWrap: "wrap", gap: ".4cqw 1.5cqw", justifyContent: "center" }}>{["HOME", "Shop All", "Serums", "SERUM SETS", "Creams", "Cream (New)", "Body", "Best sellers", "SALE", "Gift Cards", "About", "FAQ", "Contact Us", "Blog", "Track order", "Wholesale"].map((x) => <span key={x}>{x}</span>)}</div>
-        <div style={{ position: "relative", height: "24cqw", background: "#cfe3e8" }}>
-          <img src={shop("beauty-hero")} alt="" style={{ filter: "saturate(.55) hue-rotate(150deg) brightness(1.02)", objectPosition: "50% 70%" }} />
-          <div style={{ position: "absolute", left: "8cqw", top: "3cqw", textAlign: "center", color: "#fff", textShadow: "0 0 .6cqw #333", width: "42cqw" }}><p style={{ fontFamily: "'Times New Roman',serif", fontStyle: "italic", fontSize: "3cqw" }}>Welcome To Our Store</p><p style={{ fontSize: "1.3cqw" }}>The best quality skin care products for all your needs at the best price</p><span style={{ background: "#0a8f3c", padding: ".7cqw 1.5cqw", fontSize: "1.2cqw", borderRadius: "3cqw", display: "inline-block", marginTop: "1cqw" }}>CLICK HERE</span> <span style={{ background: "#d61f69", padding: ".7cqw 1.5cqw", fontSize: "1.2cqw" }}>Shop Now &gt;&gt;</span></div>
-          <div style={{ position: "absolute", right: "2cqw", top: "2cqw", background: "#ff0", color: "#d61f69", borderRadius: "50%", width: "10cqw", height: "10cqw", display: "grid", placeItems: "center", fontWeight: 700, fontSize: "1.7cqw", textAlign: "center", transform: "rotate(12deg)" }}>UP TO 50% OFF</div>
-        </div>
-        <p style={{ textAlign: "center", fontSize: "2cqw", padding: "1.2cqw", color: "#7a5fa3", fontWeight: 700 }}>~ FEATURED PRODUCTS ~</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: "1.4cqw", padding: "0 3cqw 2cqw", fontSize: "1.05cqw", textAlign: "center" }}>
-          {[["beauty-1", "SERUM-REPAIR 30ml (NEW)", "$38.00", "4/5", "#fff"], ["beauty-2", "Cream", "32", "1/1", "#e7f2e4"], ["beauty-3", "gel cleanser tube face wash best", "$22", "4/6", "#fff"], ["beauty-2", "Barrier cream copy", "$32.00", "4/3", "#f3e6ff"], ["beauty-1", "Serum Repair 50 ML", "Sold out", "1/1", "#fff"]].map(([i, n, pr, r, bg], k) => (
-            <div key={k} style={{ border: k % 2 ? "2px solid #7a5fa3" : "1px solid #ccc", padding: ".6cqw", background: bg }}><div style={{ aspectRatio: r, overflow: "hidden" }}><img src={shop(i)} alt="" /></div><p>{n}</p><p style={{ color: "red" }}>{pr}</p><span style={{ background: ["#0a8f3c", "#d61f69", "#7a5fa3", "#333", "#999"][k], color: "#fff", padding: ".3cqw .8cqw", display: "inline-block" }}>{["Add to cart", "BUY", "View", "Add To Cart", "Notify"][k]}</span></div>
-          ))}
-        </div>
-      </div>
-    </Mock>
-  );
-}
-export function BeforeAfter() {
-  const [x, setX] = useState(46);
-  return (
-    <div className="cmp" style={{ ["--x" as string]: `${x}%` }}>
-      <div className="aspect-[16/10] overflow-hidden"><OldStore /></div>
-      <div className="top"><StoreHome brand="beauty" /></div>
-      <input type="range" min={4} max={96} value={x} onChange={(e) => setX(+e.target.value)} aria-label="Slide to compare the store before and after the demonstration redesign" id="compare-redesign" />
-      <div className="hd"><i><ChevronsLeftRight size={22} /></i></div>
-      <span className="pointer-events-none absolute bottom-3 left-3 z-[2] rounded bg-ink px-2.5 py-1 text-sm font-semibold text-white">Before</span>
-      <span className="pointer-events-none absolute right-3 bottom-3 z-[2] rounded bg-white px-2.5 py-1 text-sm font-semibold text-ink">After</span>
-    </div>
-  );
-}
+import { Mock } from "./Storefront";
 
 /* ---------- Technical support: theme editor ---------- */
 function EditorPane({ fixed }: { fixed: boolean }) {
   const rows: [string, boolean][] = [["Announcement bar", true], ["Header", true], ["Image banner", fixed], ["Shop by pet", fixed], ["Featured food", fixed], ["Footer", true]];
   return (
     <div className="pn">
-      <div className="pn-h"><span>Bramble & Paw homepage</span><span className="pill" style={fixed ? { background: "#dcefdc", color: "#175226" } : { background: "#fbdcd6", color: "#8f1a0c" }}>{fixed ? "All sections loading" : "3 sections missing"}</span></div>
+      <div className="pn-h"><span>Your homepage</span><span className="pill" style={fixed ? { background: "#dcefdc", color: "#175226" } : { background: "#fbdcd6", color: "#8f1a0c" }}>{fixed ? "All sections loading" : "3 sections missing"}</span></div>
       <div className="ed">
         <div className="ed-l">{rows.map(([r, ok]) => <p key={r} style={ok ? { background: "#fff8f2" } : { background: "#fbdcd6", color: "#8f1a0c" }}><span>{r}</span>{ok ? <Check style={{ width: "2cqw", height: "2cqw", flex: "none" }} /> : <TriangleAlert style={{ width: "2cqw", height: "2cqw", flex: "none" }} />}</p>)}</div>
         <div className="ed-c"><div className="ed-page">
           <div style={{ background: "#6f1c00", color: "#fff", textAlign: "center", padding: ".7cqw", fontSize: "1.4cqw" }}>Repeat orders made easy</div>
-          <div style={{ display: "flex", justifyContent: "space-between", padding: "1.3cqw 2cqw" }}><b style={{ fontFamily: "var(--font-display)", fontSize: "2.4cqw" }}>Bramble & Paw</b><span>Dogs&ensp; Cats&ensp; Food&ensp; Beds</span></div>
+          <div style={{ display: "flex", justifyContent: "space-between", padding: "1.3cqw 2cqw" }}><b style={{ fontFamily: "var(--font-display)", fontSize: "2.4cqw" }}>Your Store</b><span>Dogs&ensp; Cats&ensp; Food&ensp; Beds</span></div>
           {fixed ? (
             <>
               <div style={{ background: "#fe9002", height: "15cqw", position: "relative", overflow: "hidden", padding: "3cqw" }}>
@@ -109,7 +71,7 @@ export function SearchMock() {
   const L = ({ t, d, good }: { t: string; d: string; good?: boolean }) => (
     <div style={{ padding: "3cqw", background: good ? "#fff" : "#f7ebe2", border: good ? "3px solid #fe5a01" : "1px solid #ecd9cb", marginTop: "2cqw" }}>
       <p style={{ fontSize: "2.2cqw", color: "#6b4a3d" }}>{good ? "After" : "Before"}</p>
-      <p style={{ fontSize: "2.25cqw", margin: "1.2cqw 0 .5cqw" }}><b>verdelle</b> · verdelle.example/products</p>
+      <p style={{ fontSize: "2.25cqw", margin: "1.2cqw 0 .5cqw" }}><b>Your store</b> · yourstore.com/products</p>
       <p style={{ fontSize: "3.5cqw", lineHeight: 1.2, fontWeight: 600, color: good ? "#8c2f00" : "#7d6357" }}>{t}</p>
       <p style={{ fontSize: "2.4cqw", marginTop: ".8cqw", color: "#4d3024" }}>{d}</p>
     </div>
@@ -119,7 +81,7 @@ export function SearchMock() {
       <div className="pn" style={{ padding: "3.4cqw", fontSize: "2.4cqw" }}>
         <div style={{ border: "1.5px solid #b08a77", borderRadius: "9cqw", padding: "1.7cqw 3cqw", display: "flex", gap: "2cqw", alignItems: "center", fontSize: "2.7cqw" }}><Search style={{ width: "3cqw", height: "3cqw" }} />daily greens capsules vegan</div>
         <L t="VD-GRN-60 | Products | My Store" d="Home Shop Cart Login. Best quality product. Buy now. Free gift. Home Shop…" />
-        <L good t="Daily Greens Capsules, 60 Vegan Capsules | Verdelle" d="A month of daily greens in 60 vegan capsules. See every ingredient and amount, how to take them and delivery times." />
+        <L good t="Daily Greens Capsules, 60 Vegan Capsules | Your Store" d="A month of daily greens in 60 vegan capsules. See every ingredient and amount, how to take them and delivery times." />
       </div>
     </Mock>
   );
@@ -180,68 +142,18 @@ export function CalendarMock() {
   );
 }
 
-/* ---------- Campaign banners ---------- */
-export function BannersMock() {
-  const F = "'Cormorant Garamond', serif";
-  return (
-    <Mock label="Demonstration campaign visuals for fictional brands: a wide banner, a square post and a tall advert.">
-      <div style={{ width: "100cqw", display: "grid", gridTemplateColumns: "1.62fr 1fr", gap: "1.6cqw", background: "#fff", padding: "1.6cqw" }}>
-        <div style={{ position: "relative", height: "31cqw", overflow: "hidden", gridColumn: "1 / -1" }}><img src={shop("jewellery-wide")} alt="" /><div style={{ position: "absolute", left: "4cqw", top: "5cqw", width: "36cqw", color: "#ffeeda" }}><p style={{ fontFamily: F, fontSize: "6.2cqw", lineHeight: .98, fontWeight: 500 }}>For the one who says “no gifts”</p><p style={{ fontSize: "2cqw", marginTop: "2cqw" }}>Isaro gift edit, wrapped by hand</p></div></div>
-        <div style={{ display: "grid", gap: "1.6cqw" }}>
-          <div style={{ position: "relative", height: "24cqw", background: "#fe9002", overflow: "hidden" }}><img src={shop("wellness-hero")} alt="" style={{ objectPosition: "50% 12%" }} /><p style={{ position: "absolute", top: "2.2cqw", left: "2.6cqw", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "3.9cqw", lineHeight: 1, color: "#17382a" }}>Two a day. That's it.</p></div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.6cqw" }}>
-            <div style={{ position: "relative", height: "28cqw" }}><img src={shop("fashion-2")} alt="" /><p style={{ position: "absolute", left: "1.8cqw", top: "1.8cqw", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "3.4cqw", lineHeight: 1, color: "#331409" }}>Carries<br />the lot</p></div>
-            <div style={{ position: "relative", height: "28cqw" }}><img src={shop("beauty-1")} alt="" /><p style={{ position: "absolute", left: "1.8cqw", top: "1.8cqw", fontFamily: "Italiana, serif", fontSize: "3.6cqw", lineHeight: 1, color: "#4d170b" }}>Two drops</p></div>
-          </div>
-        </div>
-        <div style={{ position: "relative", overflow: "hidden", height: "53.6cqw" }}><img src={shop("audio-hero")} alt="" style={{ objectPosition: "66% 50%" }} /><p style={{ position: "absolute", left: "2.6cqw", right: "2cqw", top: "3cqw", fontFamily: "'Syne Variable',sans-serif", fontWeight: 800, fontSize: "4.6cqw", lineHeight: 1, color: "#fff1e6" }}>Quiet, please</p><span style={{ position: "absolute", left: "2.6cqw", bottom: "3cqw", background: "#fe5a01", color: "#2a0e05", fontWeight: 600, padding: "1.2cqw 2.2cqw", fontSize: "2cqw" }}>See the T1</span></div>
-      </div>
-    </Mock>
-  );
-}
-
-/* ---------- Social launch week ---------- */
-export function SocialMock() {
-  const IT = "Italiana, serif";
-  const cells: { d: string; job: string; bg: string; img?: string; t?: string; ink?: string; play?: boolean }[] = [
-    { d: "Mon", job: "Teach", bg: "#b8482a", t: "Why skin feels tight after washing", ink: "#fff4ea" },
-    { d: "Tue", job: "Tease", bg: "#f3cdb9", img: "beauty-1", t: "Thursday", ink: "#4d170b" },
-    { d: "Wed", job: "Show", bg: "#efb79c", img: "beauty-3", play: true },
-    { d: "Thu", job: "Launch", bg: "#e9a88c", img: "beauty-hero", t: "It's here", ink: "#4d170b" },
-    { d: "Fri", job: "Answer", bg: "#fff4ea", t: "“Can I use it with my cream?”", ink: "#b8482a" },
-    { d: "Sat", job: "Show", bg: "#f6e4da", img: "beauty-2", play: true },
-  ];
-  return (
-    <Mock label="Sample social media launch week for the fictional skincare brand Mirefa: six posts labelled by purpose, from teaching to launch.">
-      <div className="pn" style={{ fontSize: "2.1cqw" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "2.4cqw", padding: "2.6cqw 3cqw" }}><i style={{ width: "10cqw", height: "10cqw", borderRadius: "50%", background: "#b8482a", color: "#fff4ea", display: "grid", placeItems: "center", fontFamily: IT, fontSize: "5cqw", flex: "none" }}>m</i><div><b style={{ fontSize: "2.8cqw", display: "block" }}>mirefa.skin</b>Skincare in three steps. New serum on Thursday.</div></div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: ".6cqw" }}>
-          {cells.map((c) => (
-            <div key={c.d} style={{ position: "relative", aspectRatio: "4/5", background: c.bg, overflow: "hidden" }}>
-              {c.img && <img src={shop(c.img)} alt="" loading="lazy" style={{ position: "absolute", inset: 0, objectPosition: "66% 60%" }} />}
-              {c.t && <p style={{ position: "absolute", inset: "2.6cqw 2.2cqw auto", fontFamily: IT, fontSize: c.img ? "4.6cqw" : "4.9cqw", lineHeight: 1.05, color: c.ink }}>{c.t}</p>}
-              {c.play && <Play style={{ position: "absolute", top: "2cqw", right: "2cqw", width: "4cqw", height: "4cqw", fill: "#fff", color: "#fff" }} />}
-              <span className="pill" style={{ position: "absolute", left: "1.6cqw", bottom: "1.6cqw", background: "#2a0e05", color: "#fff", fontSize: "1.9cqw" }}>{c.d}: {c.job}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Mock>
-  );
-}
-
 /* ---------- Emails ---------- */
 export function EmailMock() {
   const F = "'Cormorant Garamond', serif";
   const E = ({ img, h, p, b, off }: { img: string; h: string; p: string; b: string; off: string }) => (
     <div style={{ background: "#fffaf5", color: "#4a1308", textAlign: "center", marginTop: off, boxShadow: "0 1.2cqw 3cqw rgb(27 10 4 / .28)" }}>
-      <b style={{ fontFamily: F, letterSpacing: ".16em", fontSize: "2.6cqw", display: "block", padding: "1.6cqw" }}>ISARO</b>
+      <b style={{ fontFamily: F, letterSpacing: ".16em", fontSize: "2.6cqw", display: "block", padding: "1.6cqw" }}>YOUR LOGO</b>
       <div style={{ height: "25cqw", overflow: "hidden" }}><img src={shop(img)} alt="" loading="lazy" /></div>
       <div style={{ padding: "2.2cqw 2.2cqw 1.8cqw" }}><p style={{ fontFamily: F, fontSize: "3.5cqw", lineHeight: 1, fontWeight: 600 }}>{h}</p><p style={{ fontSize: "1.62cqw", margin: "1.3cqw 0 1.8cqw" }}>{p}</p><span style={{ background: "#4a1308", color: "#ffeeda", padding: "1.1cqw 2.2cqw", display: "inline-block", fontSize: "1.65cqw", fontWeight: 600 }}>{b}</span><p style={{ fontSize: "1.35cqw", marginTop: "2cqw", textDecoration: "underline" }}>Unsubscribe</p></div>
     </div>
   );
   return (
-    <Mock label="Three demonstration emails for the fictional jewellery brand Isaro: a welcome, a cart reminder and a launch.">
+    <Mock label="Three example email layouts: a welcome, a cart reminder and a product launch.">
       <div style={{ width: "100cqw", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "2.4cqw", padding: "4cqw 3.4cqw", background: "#c9562a", alignItems: "start" }}>
         <E img="jewellery-2" h="Hello, and thank you" p="Here is who makes our pieces, and how to find your ring size at home." b="Meet the makers" off="0" />
         <E img="jewellery-1" h="Your ring is still here" p="Your cart is saved. Not sure about the size? Reply and we will help." b="Return to your cart" off="4cqw" />
