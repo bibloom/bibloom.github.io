@@ -1,0 +1,170 @@
+import { Link } from "react-router-dom";
+import founder from "../assets/founder.webp";
+import { Faq, FinalCta, Intro, ProjectCard } from "../components/Blocks";
+import { Icon } from "../components/Icon";
+import { shop } from "../components/mocks/brands";
+import { EditorMock, EmailMock, SocialMock } from "../components/mocks/Panels";
+import { Monitor, Phone, PhoneHome, Phones, StoreHome } from "../components/mocks/Storefront";
+import { Leaf, Leaves, Swoop } from "../components/Shapes";
+import { faqs, industries, processSteps, reasons, values } from "../data/content";
+import { projects } from "../data/portfolio";
+import { offers } from "../data/services";
+import { site } from "../data/site";
+
+const LearnMore = ({ to, name, className = "" }: { to: string; name: string; className?: string }) => (
+  <Link to={to} className={`link ${className}`}>Learn More<span className="sr-only"> about {name}</span></Link>
+);
+function Row({ k }: { k: string }) {
+  const o = offers[k];
+  return (
+    <li className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-t border-[#e3c7b4] py-6">
+      <Icon name={o.icon} className="mt-0.5 h-8 w-8 text-orange" />
+      <div><h3 className="h3">{o.title}</h3><p className="mt-2 max-w-[46ch]">{o.text}</p><LearnMore to={o.to} name={o.title} className="mt-1" /></div>
+    </li>
+  );
+}
+
+export default function Home() {
+  const o = offers;
+  return (
+    <>
+      {/* Hero */}
+      <section className="on-dark relative isolate overflow-hidden bg-brown text-white">
+        <Swoop className="-z-10 right-0 bottom-0 h-[46%] w-[135%] max-w-none lg:h-[92%] lg:w-[57%]" />
+        <div className="wrap grid items-center gap-x-8 gap-y-12 pt-14 pb-14 lg:min-h-[min(46rem,calc(100svh-4.75rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.22fr)] lg:py-12">
+          <div className="relative">
+            <h1 className="h1">Your <span className="whitespace-nowrap">E-commerce</span> Vision. Built to Perform.</h1>
+            <p className="lead mt-6 max-w-[31rem] text-blush">From launching your first Shopify store to redesigning, optimising and managing an existing <span className="whitespace-nowrap">e-commerce</span> business, Bibloom provides the creative, technical and marketing solutions that help online businesses move forward.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn btn-orange">Start Your Project</Link>
+              <Link to="/services" className="btn btn-line">Explore Our Services</Link>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[44rem] pr-[7%] lg:mr-[-3%] lg:max-w-none">
+            <Leaves className="absolute -top-[17%] left-[52%] w-[27%]" />
+            <Monitor><StoreHome brand="fashion" eager /></Monitor>
+            <Phone className="drift absolute right-0 bottom-[3%] w-[24%]"><PhoneHome brand="fashion" eager /></Phone>
+            <p className="mt-4 text-[.95rem] text-white lg:absolute lg:-bottom-7 lg:mt-0 lg:text-ink"><span className="rounded bg-brown px-2 py-1 text-white">Demo store, fictional brand</span></p>
+          </div>
+        </div>
+      </section>
+
+      {/* Positioning */}
+      <section className="band">
+        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[.85fr_1fr]">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="h2">Build it well. Fix what breaks. Keep it growing.</h2>
+            <p className="lead mt-5 max-w-[36rem]">Most store owners need more than a designer. They need someone who can shape the storefront, sort out the code and help bring customers back. Bibloom covers all of it, so you are not explaining your store to five different people.</p>
+            <div className="leaf mt-10 hidden aspect-[16/11] lg:block"><Phones brand="beauty" /></div>
+          </div>
+          <ul>
+            {values.map((v) => (
+              <li key={v.title} className="rise border-t-2 border-ink first:border-t-0 lg:first:border-t-2">
+                <Link to={v.to} className="group grid grid-cols-[1.6rem_1fr] gap-x-4 py-7"><Leaf className="mt-1.5 h-6 w-6 text-orange transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-125" /><div><h3 className="font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.08] font-bold decoration-orange decoration-[3px] underline-offset-[6px] group-hover:underline">{v.title}</h3><p className="mt-2 max-w-[48ch] text-soft">{v.text}</p></div></Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="band bg-paper">
+        <div className="wrap">
+          <Intro title="Everything an online store needs, in one place">Choose one service or combine several. Each has its own page with the full list of what is included.</Intro>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-12">
+            <article className="on-dark leaf grid bg-brown text-white lg:col-span-12 lg:grid-cols-[1fr_1.35fr]">
+              <div className="flex flex-col items-start p-8 md:p-12"><Icon name={o.support.icon} className="h-10 w-10 text-amber" /><h3 className="mt-5 font-display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.05] font-bold">Shopify {o.support.title}</h3><p className="lead mt-4 text-blush">{o.support.text}</p><p className="mt-3 text-blush">Try it: switch the editor between before and after.</p><LearnMore to={o.support.to} name={o.support.title} className="mt-4" /></div>
+              <div className="self-end lg:pt-10"><EditorMock /></div>
+            </article>
+          </div>
+
+          <ul className="mt-12 grid gap-x-12 md:grid-cols-2">{["development", "redesign", "customisation", "speed", "catalogue", "seo"].map((k) => <Row key={k} k={k} />)}</ul>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <article className="on-orange leaf-flip flex flex-col bg-orange"><div className="p-8 md:p-10"><Icon name={o.social.icon} className="h-10 w-10" /><h3 className="mt-4 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.05] font-bold">{o.social.title}</h3><p className="mt-3 max-w-[44ch]">{o.social.text}</p><LearnMore to={o.social.to} name={o.social.title} className="mt-2 decoration-ink!" /></div><div className="mt-auto max-h-[27rem] overflow-hidden px-8 md:px-10"><SocialMock /></div></article>
+            <article className="on-orange leaf flex flex-col bg-amber"><div className="p-8 md:p-10"><Icon name={o.email.icon} className="h-10 w-10" /><h3 className="mt-4 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.05] font-bold">{o.email.title}</h3><p className="mt-3 max-w-[44ch]">{o.email.text}</p><LearnMore to={o.email.to} name={o.email.title} className="mt-2 decoration-ink!" /></div><div className="mt-auto max-h-[27rem] overflow-hidden"><EmailMock /></div></article>
+          </div>
+
+          <ul className="mt-12 grid gap-x-12 md:grid-cols-2">{["integrations", "automation", "management", "creative", "growth"].map((k) => <Row key={k} k={k} />)}
+            <li className="flex flex-col items-start justify-center border-t border-[#e3c7b4] py-6"><p className="h3 max-w-[22ch]">Know the problem, but not the service?</p><Link to="/services#problems" className="btn btn-brown mt-5">Start from the problem</Link></li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Why */}
+      <section className="band">
+        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <div className="relative">
+              <div className="leaf bg-amber" style={{ ["--leaf" as string]: "8rem" }}><img src={founder} alt="The founder of Bibloom, smiling, in a brown suit and matching headwrap" width={900} height={1200} loading="lazy" className="aspect-[4/4.7] w-full object-cover object-top" /></div>
+              <p className="absolute -bottom-5 left-0 bg-white py-3 pr-6 font-display text-lg leading-tight font-bold">{site.founderName && <>{site.founderName}<br /></>}Founder of Bibloom</p>
+            </div>
+          </div>
+          <div>
+            <h2 className="h2">Why store owners choose Bibloom</h2>
+            <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+              {reasons.map((r) => <li key={r.title}><Icon name={r.icon} className="h-9 w-9 text-orange" /><h3 className="h3 mt-3">{r.title}</h3><p className="mt-2 text-soft">{r.text}</p></li>)}
+            </ul>
+            <Link to="/about" className="link mt-10">Meet the founder</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section className="band bg-paper">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <Intro title="Storefront ideas, worked through properly">These are demonstration projects for fictional brands. They show how we think about different kinds of shop. No client results are claimed.</Intro>
+            <Link to="/portfolio" className="btn btn-brown">View the portfolio</Link>
+          </div>
+          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {projects.slice(0, 6).map((p, i) => <div key={p.slug} className={i % 2 ? "md:mt-20 md:-mb-20" : ""}><ProjectCard p={p} leaf={i % 2 ? "leaf-flip" : "leaf"} /></div>)}
+          </div>
+          <div className="hidden h-20 md:block" />
+        </div>
+      </section>
+
+      {/* Process: a stem with a leaf for each step */}
+      <section className="on-orange band bg-amber">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6"><Intro title="How we work, from first message to handover" /><Link to="/process" className="link decoration-ink!">See the full process</Link></div>
+          <ol className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+            {processSteps.map((s, i) => (
+              <li key={s.title} className="relative border-t-[3px] border-ink pt-7">
+                <span aria-hidden="true" className="absolute -top-[2.1rem] left-0 text-brown" style={{ width: `${1.4 + i * 0.16}rem` }}><Leaf className="w-full" /></span>
+                <h3 className="h3">{i + 1}. {s.title}</h3><p className="mt-2 max-w-[38ch]">{s.short}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section className="band">
+        <div className="wrap">
+          <Intro title="Shops we can support">A ring, a sack of dog food and a sofa are bought in very different ways. The store should reflect that.</Intro>
+          <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+            {industries.filter((x) => x.img).map((x) => (
+              <li key={x.name}><div className="leaf aspect-[4/5]" style={{ ["--leaf" as string]: "2.25rem" }}><img src={shop(x.img!)} alt="" loading="lazy" className="h-full w-full object-cover" /></div><h3 className="mt-3 font-display text-[1.12rem] leading-tight font-bold">{x.name}</h3><p className="mt-1 text-[.98rem] leading-snug text-soft">{x.note}</p></li>
+            ))}
+          </ul>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {industries.filter((x) => !x.img).map((x, i) => (
+              <li key={x.name} className={`flex items-start gap-4 p-5 ${["bg-[#ffe1c4]", "bg-orange", "bg-amber", "bg-brown text-white"][i]}`}><Icon name={x.icon} className="mt-0.5 h-8 w-8 shrink-0" /><div><h3 className="font-display text-[1.12rem] leading-tight font-bold">{x.name}</h3><p className="mt-1 text-[.98rem] leading-snug">{x.note}</p></div></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="band bg-paper">
+        <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[.7fr_1.3fr]">
+          <div className="lg:sticky lg:top-32 lg:self-start"><h2 className="h2">Questions store owners ask first</h2><p className="mt-5">Something else on your mind? <Link to="/contact#direct" className="font-semibold underline decoration-orange decoration-2 underline-offset-4">Ask us directly</Link>.</p></div>
+          <Faq items={faqs} />
+        </div>
+      </section>
+      <FinalCta />
+    </>
+  );
+}
