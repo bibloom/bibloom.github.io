@@ -3,34 +3,34 @@ import { AUDIT, COMMISSION, enquiryServices as s } from "./services";
 /**
  * PRICES
  * The one file to edit when a price changes. US dollars. Every figure is a starting price.
- * Set on 23 December 2026 after comparing published prices of other Shopify freelancers and small studios.
+ * Set on 23 December 2026 at starter level, below most published prices of other Shopify freelancers.
  */
 export type Price = { name: string; price: string; unit?: string; text: string; items?: string[]; service: string };
 
 export const builds: Price[] = [
-  { name: "Store Setup", price: "$499", text: "A tidy new store, ready to take its first order.", service: s[0],
+  { name: "Store Setup", price: "$250", text: "A tidy new store, ready to take its first order.", service: s[0],
     items: ["Free Shopify theme in your brand colours", "Up to 20 products added", "Payments, shipping and policy pages", "Menus and contact page", "Checked on phone and desktop"] },
-  { name: "Full Store Build", price: "$1,200", text: "A store designed around your brand and your products.", service: s[0],
+  { name: "Full Store Build", price: "$600", text: "A store designed around your brand and your products.", service: s[0],
     items: ["Everything in Store Setup", "Custom homepage and product page design", "Up to 50 products added", "Reviews and email apps connected", "Search titles and descriptions"] },
-  { name: "Store Redesign", price: "$1,450", text: "A better version of the store you already have.", service: s[1],
+  { name: "Store Redesign", price: "$700", text: "A better version of the store you already have.", service: s[1],
     items: ["A review of your current store", "New homepage, collection and product pages", "Easier menus and mobile layout", "Built on a copy, so your store stays open", "Your products and orders stay as they are"] },
 ];
 
 export const jobs: Price[] = [
-  { name: "Bug fix", price: "$45", text: "One problem, traced and repaired.", service: s[3] },
-  { name: "Speed clean-up", price: "$100", text: "Lighter images and fewer needless scripts.", service: s[4] },
-  { name: "Theme customisation", price: "$240", text: "New sections or layouts your theme lacks.", service: s[2] },
-  { name: "Shopify SEO setup", price: "$300", text: "Titles, descriptions, links and technical checks.", service: s[6] },
-  { name: "App setup", price: "$150", text: "One app installed, styled and tested.", service: s[7] },
-  { name: "Automated email", price: "$150", unit: "a flow", text: "Such as a welcome series or cart reminder.", service: s[8] },
-  { name: "Product upload", price: "$2", unit: "a product", text: "From the photos and details you send.", service: s[5] },
-  { name: "Banners and graphics", price: "$20", unit: "a design", text: "For your store, posts or a sale.", service: s[10] },
+  { name: "Bug fix", price: "$25", text: "One problem, traced and repaired.", service: s[3] },
+  { name: "Speed clean-up", price: "$60", text: "Lighter images and fewer needless scripts.", service: s[4] },
+  { name: "Theme customisation", price: "$100", text: "New sections or layouts your theme lacks.", service: s[2] },
+  { name: "Shopify SEO setup", price: "$150", text: "Titles, descriptions, links and technical checks.", service: s[6] },
+  { name: "App setup", price: "$50", text: "One app installed, styled and tested.", service: s[7] },
+  { name: "Automated email", price: "$75", unit: "a flow", text: "Such as a welcome series or cart reminder.", service: s[8] },
+  { name: "Product upload", price: "$1", unit: "a product", text: "From the photos and details you send.", service: s[5] },
+  { name: "Banners and graphics", price: "$10", unit: "a design", text: "For your store, posts or a sale.", service: s[10] },
 ];
 
 export const monthly: Price[] = [
-  { name: "Store care", price: "$199", text: "Four hours of updates, fixes and checks each month.", service: s[9] },
-  { name: "Social media", price: "$399", text: "Two platforms and 12 posts, designed, captioned and published.", service: s[12] },
-  { name: "Email marketing", price: "$500", text: "Four campaigns, written, designed, sent and reported.", service: s[13] },
+  { name: "Store care", price: "$99", text: "Four hours of updates, fixes and checks each month.", service: s[9] },
+  { name: "Social media", price: "$199", text: "Two platforms and 12 posts, designed, captioned and published.", service: s[12] },
+  { name: "Email marketing", price: "$250", text: "Four campaigns, written, designed, sent and reported.", service: s[13] },
 ];
 
 export const others = [
