@@ -40,6 +40,6 @@ export async function submitEnquiry(data: Enquiry): Promise<void> {
 }
 
 export const asText = (d: Enquiry) =>
-  [`Hello ${site.name}, I would like to discuss a project.`, "",
+  [`Hello ${site.founderName.split(" ")[0]}, I would like to discuss a project.`, "",
     `Name: ${d.full_name}`, `Email: ${d.email}`, `Business: ${d.business_name}`, `Website: ${d.website || "None yet"}`,
     `Service: ${d.service}`, `Budget: ${d.budget}`, `Timeline: ${d.timeline}`, "", d.description].join("\n");
